@@ -1,4 +1,4 @@
-import 'dart:developer';
+import 'package:medical_app/data/utilities/urls.dart';
 
 import 'package:flutter/material.dart';
 
@@ -18,14 +18,12 @@ class AppColors {
   };
 
   // static const Color primaryColor = Color(0xFF8FAFC);
-   static const Color primaryColor = Color.fromRGBO(237, 63, 73, 1);
+  static const int primaryColorValue = 0xFFED3F49;
+  static const Color primaryColor = Color(primaryColorValue);
    static const Color deepPrimaryColor = Color.fromRGBO(229, 55, 67, 1);
    // static const Color bgColor = Color.fromRGBO(226,232,240,1);
    static const Color bgColor = Color(0x0ff8fafc);
   static const Color whiteColor = Color.fromRGBO(241,245,249,1);
 }
 
-String getImage(String image){
-  log(image);
-  return "https://medblocks.appsowk.org/$image";
-}
+String getImage(String? image) => Urls.media(image);
