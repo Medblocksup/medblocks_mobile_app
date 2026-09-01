@@ -5,7 +5,7 @@ class AppThemeData {
   static ThemeData lightTheme = ThemeData(
     scaffoldBackgroundColor: AppColors.whiteColor,
     primarySwatch: MaterialColor(
-      AppColors.primaryColor.value,
+      AppColors.primaryColorValue,
       AppColors.colorSwatch,
     ),
     progressIndicatorTheme: const ProgressIndicatorThemeData(
@@ -74,3 +74,11 @@ class AppThemeData {
     )
   );
 }
+
+AppBar medicineAppBar(String title, {List<Widget>? actions}) => AppBar(
+      actions: actions,
+      title: Text(title),
+      titleTextStyle: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w600),
+      backgroundColor: AppColors.primaryColor,
+      foregroundColor: Colors.white,
+    );
