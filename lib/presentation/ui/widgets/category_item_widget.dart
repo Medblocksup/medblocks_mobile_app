@@ -1,3 +1,4 @@
+import 'package:medical_app/data/utilities/urls.dart';
 import 'package:medical_app/data/models/category_model.dart';
 import 'package:medical_app/presentation/ui/screen/product_list_screen.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +36,7 @@ class CategoryItem extends StatelessWidget {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(.04),
+              color: Colors.black.withValues(alpha: .04),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -53,7 +54,7 @@ class CategoryItem extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Image.network(
-                "https://medblocks.appsowk.org/${category.categoryImg}",
+                Urls.media(category.categoryImg),
                 fit: BoxFit.contain,
                 errorBuilder: (_, __, ___) =>
                 const Icon(Icons.medication_outlined),
