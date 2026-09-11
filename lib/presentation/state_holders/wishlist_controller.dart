@@ -29,12 +29,14 @@ class WishlistController extends GetxController {
     if (networkResponse.isSuccess &&
         networkResponse.responseData["msg"] == "success") {
       update();
-      customToast(context, "Added to wishlist");
+      if (context.mounted) customToast(context, "Added to wishlist");
       return true;
     } else {
       _msg = networkResponse.msg;
       update();
-      customToast(context, "Failed to add in wishlist",isError: true);
+      if (context.mounted) {
+        customToast(context, "Failed to add in wishlist", isError: true);
+      }
       return false;
     }
   }
