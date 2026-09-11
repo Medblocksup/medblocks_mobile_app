@@ -1,17 +1,12 @@
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:medical_app/presentation/state_holders/auth_controller.dart';
 import 'package:medical_app/presentation/state_holders/read_profile_data_controller.dart';
-import 'package:medical_app/presentation/ui/utility/utils.dart';
 
-import '../../../data/models/create_profile_params.dart';
 import '../../state_holders/complete_profile_controller.dart';
 import '../utility/app_colors.dart';
 import '../widgets/circular_progress_indicator.dart';
-import 'auth/verify_email_screen.dart';
-import 'main_bottom_nav_screen.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
@@ -111,14 +106,14 @@ class _AccountScreenState extends State<AccountScreen> {
 
                         decoration:  InputDecoration(
                           hintText: 'Name',
-                          hintStyle: TextStyle(
+                          hintStyle: const TextStyle(
                             fontFamily: 'mn',
                           ),
                           filled: true,
 
                           fillColor: Colors.white,
 
-                          contentPadding:  EdgeInsets.symmetric(
+                          contentPadding:  const EdgeInsets.symmetric(
                             vertical: 18,
                             horizontal: 18,
                           ),
@@ -154,14 +149,14 @@ class _AccountScreenState extends State<AccountScreen> {
                         textInputAction: TextInputAction.next,
                         decoration:  InputDecoration(
                           hintText: 'Address',
-                          hintStyle: TextStyle(
+                          hintStyle: const TextStyle(
                             fontFamily: 'mn',
                           ),
                           filled: true,
 
                           fillColor: Colors.white,
 
-                          contentPadding:  EdgeInsets.symmetric(
+                          contentPadding:  const EdgeInsets.symmetric(
                             vertical: 18,
                             horizontal: 18,
                           ),
@@ -198,7 +193,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         textInputAction: TextInputAction.done,
                         decoration:  InputDecoration(
                           hintText: 'Phone',
-                          hintStyle: TextStyle(
+                          hintStyle: const TextStyle(
                             fontFamily: 'mn',
                           ),
                           filled: true,
@@ -242,7 +237,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         textInputAction: TextInputAction.done,
                         decoration:  InputDecoration(
                           hintText: 'Shipping author name',
-                          hintStyle: TextStyle(
+                          hintStyle: const TextStyle(
                             fontFamily: 'mn',
                           ),
                           filled: true,
@@ -285,7 +280,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         textInputAction: TextInputAction.done,
                         decoration: InputDecoration(
                           hintText: 'Shipping Address',
-                          hintStyle: TextStyle(
+                          hintStyle: const TextStyle(
                             fontFamily: 'mn',
                           ),
                           filled: true,
@@ -331,7 +326,7 @@ class _AccountScreenState extends State<AccountScreen> {
                               textInputAction: TextInputAction.done,
                               decoration:  InputDecoration(
                                 hintText: 'City',
-                                hintStyle: TextStyle(
+                                hintStyle: const TextStyle(
                                   fontFamily: 'mn',
                                 ),
                                 filled: true,
@@ -375,7 +370,7 @@ class _AccountScreenState extends State<AccountScreen> {
                               textInputAction: TextInputAction.done,
                               decoration:  InputDecoration(
                                 hintText: 'State',
-                                hintStyle: TextStyle(
+                                hintStyle: const TextStyle(
                                   fontFamily: 'mn',
                                 ),
                                 filled: true,
@@ -422,7 +417,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         textInputAction: TextInputAction.done,
                         decoration:  InputDecoration(
                           hintText: 'Phone',
-                          hintStyle: TextStyle(
+                          hintStyle: const TextStyle(
                             fontFamily: 'mn',
                           ),
                           filled: true,
