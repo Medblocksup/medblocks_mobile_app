@@ -1,11 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:medical_app/presentation/state_holders/bottom_nav_controller.dart';
-import 'package:medical_app/presentation/state_holders/brand_list_controller.dart';
 import 'package:medical_app/presentation/state_holders/category_list_controller.dart';
-import 'package:medical_app/presentation/state_holders/home_banner_controller.dart';
-import 'package:medical_app/presentation/state_holders/new_product_controller.dart';
 import 'package:medical_app/presentation/state_holders/popular_product_controller.dart';
-import 'package:medical_app/presentation/state_holders/special_product_controller.dart';
 import 'package:medical_app/presentation/ui/utility/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -21,12 +16,8 @@ class _MainBottomNavScreenState extends State<MainBottomNavScreen> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      Get.find<HomeBannerController>().getBannerList();
       Get.find<CategoryListController>().getCategoryList();
-      // Get.find<BrandListController>().getBrandList();
       Get.find<PopularProductController>().getPopularProductList();
-      Get.find<NewProductController>().getNewProductList();
-      Get.find<SpecialProductController>().getSpecialProductList();
     });
 
     super.initState();
