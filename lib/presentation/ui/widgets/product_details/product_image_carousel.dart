@@ -1,8 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:medical_app/presentation/ui/utility/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/get_navigation.dart';
 
 class ProductImageCarouselWidget extends StatefulWidget {
   final double height;
@@ -34,17 +32,16 @@ class _ProductImageCarouselWidgetState
             },
            // height: widget.height ?? 180,
            // viewportFraction: 1,
-            autoPlay: true,
+            autoPlay: widget.urls.length > 1,
+            enableInfiniteScroll: widget.urls.length > 1,
           ),
           items: widget.urls.map((url) {
             return Builder(
               builder: (BuildContext context) {
-                return Container(
-                 // width: Get.width,
-                  decoration: BoxDecoration(
-                      color: Colors.transparent,
-                      image: DecorationImage(
-                          image: NetworkImage(url), fit: BoxFit.contain)),
+                return Image.network(
+                  url,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, __, ___) => const Icon(Icons.medication_outlined),
                 );
               },
             );
