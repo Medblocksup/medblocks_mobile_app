@@ -42,7 +42,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       borderRadius: BorderRadius.circular(30),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(.05),
+                          color: Colors.black.withValues(alpha: .05),
                           blurRadius: 20,
                           offset: const Offset(0, 8),
                         ),
