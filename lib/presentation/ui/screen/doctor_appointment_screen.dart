@@ -197,7 +197,7 @@ class _DoctorListScreenState extends State<DoctorListScreen> {
                       borderRadius: BorderRadius.circular(22),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(.04),
+                          color: Colors.black.withValues(alpha: .04),
                           blurRadius: 16,
                           offset: const Offset(0, 6),
                         ),
@@ -294,7 +294,7 @@ class _DoctorListScreenState extends State<DoctorListScreen> {
                           width: 38,
                           height: 38,
                           decoration: BoxDecoration(
-                            color: AppColors.primaryColor.withOpacity(.08),
+                            color: AppColors.primaryColor.withValues(alpha: .08),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
