@@ -9,7 +9,7 @@ class NotificationScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text("Notifications"),
       ),
-      body: Center(
+      body: const Center(
         child: Text("No Notifications",style: TextStyle(fontSize: 14,fontFamily: 'mn'),        ),
       ),
     );

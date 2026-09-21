@@ -21,15 +21,15 @@ void customToast(BuildContext context, String message,{isError=false}) {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 isError
-                    ? Icon(
+                    ? const Icon(
                         CupertinoIcons.multiply_circle_fill,
                         color: Colors.red,
                       )
-                    : Icon(
+                    : const Icon(
                         CupertinoIcons.check_mark_circled_solid,
                         color: Colors.green,
                       ),
-                SizedBox(width: 12,),
+                const SizedBox(width: 12,),
                 Text(
                   message,
                   style: const TextStyle(color: Colors.white,fontFamily: "mn"),
