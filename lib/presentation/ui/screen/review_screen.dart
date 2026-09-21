@@ -43,7 +43,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
             return const ShimmerListView();
           }
           return controller.reviewListModel.data!.isEmpty
-              ? Center(
+              ? const Center(
                   child: Text(
                     "No reviews yet",
                     style: TextStyle(fontFamily: 'mn',fontSize: 16),
@@ -99,8 +99,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                               ),
 
                               trailing: Text(
-                               "⭐ "+ controller.reviewListModel.data![index].rating! ??
-                                    '',
+                                "⭐ ${controller.reviewListModel.data![index].rating!}",
                                 style: TextStyle(
                                     fontFamily: 'Poppins',
                                     fontSize: 14,
@@ -131,7 +130,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
     return Container(
       padding: const EdgeInsets.all(26),
       decoration: BoxDecoration(
-        color: AppColors.primaryColor.withOpacity(0.15),
+        color: AppColors.primaryColor.withValues(alpha: 0.15),
         borderRadius: const BorderRadius.vertical(
           top: Radius.circular(26),
         ),

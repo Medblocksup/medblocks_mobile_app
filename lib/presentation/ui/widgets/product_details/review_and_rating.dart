@@ -1,6 +1,5 @@
 
 
-import 'package:medical_app/presentation/state_holders/wishlist_controller.dart';
 import 'package:medical_app/presentation/ui/screen/review_screen.dart';
 import 'package:medical_app/presentation/ui/utility/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -12,14 +11,14 @@ Row reviewAndRatingRow(double rating, int productId,BuildContext context) {
        Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Icon(
+          const Icon(
             Icons.star,
             size: 19,
             color: Colors.amber,
           ),
           Text(
             rating.toString(),
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 16,
               color: Colors.black45,
               fontWeight: FontWeight.w600,
@@ -48,7 +47,7 @@ Row reviewAndRatingRow(double rating, int productId,BuildContext context) {
           ),
         ),
       ),
-      SizedBox(width: 7,),
+      const SizedBox(width: 7,),
       // InkWell(
       //   onTap: () async {
       //     final bool result =
