@@ -35,7 +35,7 @@ class _CartProductItemState extends State<CartProductItem> {
           borderRadius: BorderRadius.circular(22),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(.04),
+              color: Colors.black.withValues(alpha: .04),
               blurRadius: 16,
               offset: const Offset(0, 6),
             ),
@@ -53,7 +53,7 @@ class _CartProductItemState extends State<CartProductItem> {
           ),
           clipBehavior: Clip.antiAlias,
           child: Image.network(
-            getImage(widget.cartItem.product!.image.toString()) ?? '',
+            getImage(widget.cartItem.product!.image.toString()),
             fit: BoxFit.contain,
           ),
         ),
@@ -127,7 +127,7 @@ class _CartProductItemState extends State<CartProductItem> {
                                   if (response) {
                                     await Get.find<CartListController>()
                                         .getCartList();
-                                  } else {
+                                  } else if (context.mounted) {
                                     customToast(
                                         context, "Unable to delete from cart",
                                         isError: true);
@@ -162,7 +162,7 @@ class _CartProductItemState extends State<CartProductItem> {
                             minValue: 1,
                             maxValue: 10,
                             step: 1,
-                            color: AppColors.primaryColor.withOpacity(0.9),
+                            color: AppColors.primaryColor.withValues(alpha: 0.9),
                             buttonSizeHeight: 24,
                             buttonSizeWidth: 34,
                             textStyle: const TextStyle(
