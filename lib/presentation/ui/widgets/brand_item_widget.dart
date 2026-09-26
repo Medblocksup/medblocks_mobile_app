@@ -33,7 +33,7 @@ class BrandItem extends StatelessWidget {
                 width: 84,
               )),
           Text(
-            brand?.brandName ?? 'Electronics',
+            brand.brandName ?? 'Electronics',
             style: const TextStyle(
               color: AppColors.primaryColor,
               fontSize: 14,
