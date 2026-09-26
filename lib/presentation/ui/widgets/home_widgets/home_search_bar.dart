@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../utility/app_colors.dart';
@@ -27,7 +26,7 @@ class HomeSearchBar extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(.05),
+              color: Colors.black.withValues(alpha: .05),
               blurRadius: 18,
               offset: const Offset(0, 6),
             ),
@@ -62,7 +61,7 @@ class HomeSearchBar extends StatelessWidget {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: AppColors.primaryColor.withOpacity(.08),
+                color: AppColors.primaryColor.withValues(alpha: .08),
                 // borderRadius: BorderRadius.circular(10),
                   shape: BoxShape.circle
               ),
@@ -70,7 +69,7 @@ class HomeSearchBar extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 splashRadius: 20,
                 onPressed: onVoiceTap,
-                icon: Icon(
+                icon: const Icon(
                   Icons.search,
                   color: AppColors.primaryColor,
                   size: 20,

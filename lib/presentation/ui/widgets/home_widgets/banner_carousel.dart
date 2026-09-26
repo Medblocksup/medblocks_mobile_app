@@ -34,7 +34,7 @@ class _BannerCarouselWidgetState extends State<BannerCarouselWidget> {
             onPageChanged: (index, reason) {
               currentIndex.value = index;
             },
-            height: widget.height ?? 180,
+            height: widget.height,
             viewportFraction: 1,
             autoPlay: true,
           ),
@@ -55,7 +55,7 @@ class _BannerCarouselWidgetState extends State<BannerCarouselWidget> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(20),
                         child: Image.asset(
-                          i.image! ?? '',
+                          i.image!,
                           fit: BoxFit.fitHeight,
                           height: widget.height,
 
@@ -88,7 +88,7 @@ class _BannerCarouselWidgetState extends State<BannerCarouselWidget> {
                             SizedBox(
                               width: Get.width * 0.4,
                               child: Text(
-                                i?.shortDes ?? '',
+                                i.shortDes ?? '',
                                 style: const TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w400,
