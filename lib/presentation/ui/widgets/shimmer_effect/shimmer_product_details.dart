@@ -6,7 +6,7 @@ import 'package:shimmer/shimmer.dart';
 class SimmerProductDetails extends StatelessWidget {
   SimmerProductDetails({super.key});
 
-  List<String> productColors = ['s', 's', 's', 's', 's'];
+  final List<String> productColors = ['s', 's', 's', 's', 's'];
 
   @override
   Widget build(BuildContext context) {

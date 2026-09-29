@@ -28,7 +28,7 @@ class ShimmerBannerCarouselWidget extends StatefulWidget {
   });
 
   @override
-  _ShimmerBannerCarouselWidgetState createState() =>
+  State<ShimmerBannerCarouselWidget> createState() =>
       _ShimmerBannerCarouselWidgetState();
 }
 
