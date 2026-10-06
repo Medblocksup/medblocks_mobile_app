@@ -1,18 +1,33 @@
 class Urls{
-  static const _baseUrl = "https://medblocks.appsowk.org/api";
+  static const _baseUrl = String.fromEnvironment(
+    'MEDBLOCKS_API_URL',
+    defaultValue: 'https://medblocks.appsowk.org/api',
+  );
 
-  static String sendOtpUrl(String email) => "$_baseUrl/UserLogin/$email";
-  static String verifyOtp(String email,String otp) => "$_baseUrl/VerifyLogin/$email/$otp";
+  static const verifyMedicine = '$_baseUrl/medicine/verify';
+  static String searchProducts(String query) =>
+      Uri.parse('$_baseUrl/products/search').replace(queryParameters: {'q': query}).toString();
+
+  static const reportMedicine = '$_baseUrl/medicine/report';
+
+  static const sendOtp = '$_baseUrl/auth/code';
+  static const verifyOtp = '$_baseUrl/auth/verify';
+
+  static String media(String? path) {
+    if (path == null || path.isEmpty) return '';
+    return Uri.parse(_baseUrl).resolve(path).toString();
+  }
+
   static String readProfile = "$_baseUrl/ReadProfile";
   static String logout = "$_baseUrl/logout";
   static String completeProfile = "$_baseUrl/CreateProfile";
   static String homeBanner = "$_baseUrl/ListProductSlider";
   static String category = "$_baseUrl/CategoryList";
-  static String popularProductList = "$_baseUrl/ListProductByRemark/Popular";
+  static String popularProductList = "$_baseUrl/ListProductByRemark/popular";
   static String newProductList = "$_baseUrl/ListProductByRemark/new";
   static String specialProductList = "$_baseUrl/ListProductByRemark/special";
   static String productByCategory(int categoryId) => "$_baseUrl/ListProductByCategory/$categoryId";
-  static String productByBrand(int brandId) => "$_baseUrl/ListProductByCategory/$brandId";
+  static String productByBrand(int brandId) => "$_baseUrl/ListProductByBrand/$brandId";
   static String productDetails(int productId) => "$_baseUrl/ProductDetailsById/$productId";
   static String addToCartList = "$_baseUrl/CreateCartList";
   static String cartList = "$_baseUrl/CartList";
