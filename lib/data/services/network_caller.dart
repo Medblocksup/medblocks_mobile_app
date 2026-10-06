@@ -1,81 +1,88 @@
+import 'dart:async';
 import 'dart:convert';
-import 'dart:developer';
+
+import 'package:http/http.dart' as http;
 import 'package:medical_app/data/models/network_response.dart';
 import 'package:medical_app/presentation/state_holders/auth_controller.dart';
-import 'package:http/http.dart';
 
 class NetworkCaller {
-  Future<NetworkResponse> getRequest(String url, {String? token}) async {
-                                                                                  log(url);
+  NetworkCaller({http.Client? client}) : _client = client;
 
-    Response response = await get(Uri.parse(url), headers: {
-      'token': (token ?? AuthController.token).toString(),
-      'Content-type': 'application/json'
-    });
-                                                                                  log(response.statusCode.toString());
-                                                                                  log(response.body.toString());
-    final decodedResponse = jsonDecode(response.body);
+  final http.Client? _client;
+  Future<NetworkResponse> getRequest(String url, {String? token}) =>
+      _request(() => (_client?.get ?? http.get)(Uri.parse(url), headers: _headers(token)));
 
-    if (response.statusCode == 200 && decodedResponse["msg"] == "success") {
+  Future<NetworkResponse> postRequest(
+    String url, {
+    Map<String, dynamic>? body,
+    String? token,
+    bool redirectOnUnauthorized = true,
+  }) =>
+      _request(
+        () => (_client?.post ?? http.post)(
+          Uri.parse(url),
+          headers: _headers(token),
+          body: jsonEncode(body),
+        ),
+        redirectOnUnauthorized: redirectOnUnauthorized,
+      );
+
+  Map<String, String> _headers(String? token) {
+    final session = token ?? AuthController.token;
+    return {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+      if (session != null && session.isNotEmpty) 'token': session,
+    };
+  }
+
+  Future<NetworkResponse> _request(
+    Future<http.Response> Function() send, {
+    bool redirectOnUnauthorized = true,
+  }) async {
+    try {
+      final response = await send().timeout(const Duration(seconds: 12));
+      if (response.statusCode == 401 && redirectOnUnauthorized) {
+        unawaited(AuthController.goToLogIn());
+      }
+      if (response.statusCode == 429) {
+        return _failure('Too many attempts. Try again in a minute.', 429);
+      }
+      if (response.statusCode >= 500 && response.statusCode != 503) {
+        return _failure('The server could not complete your request.', response.statusCode);
+      }
+
+      final decoded = jsonDecode(response.body);
+      if (decoded is! Map<String, dynamic>) {
+        return _failure('The server returned an unexpected response.', response.statusCode);
+      }
+      final success = response.statusCode == 200 && decoded['msg'] == 'success';
+      final errors = decoded['errors'];
+      final fieldError = errors is Map && errors.isNotEmpty ? errors.values.first : null;
+      final detail = fieldError is List && fieldError.isNotEmpty
+          ? fieldError.first
+          : decoded['data'] is String
+              ? decoded['data']
+              : decoded['message'];
       return NetworkResponse(
-        isSuccess: true,
+        isSuccess: success,
         statusCode: response.statusCode,
-        responseData: decodedResponse,
+        responseData: decoded,
+        msg: !success && detail is String ? detail : 'Something went wrong.',
       );
-    } else if(response.statusCode == 401){
-      AuthController.goToLogIn();
-      return NetworkResponse(
-        isSuccess: false,
-        statusCode: response.statusCode,
-        responseData: decodedResponse,
-        // msg: decodedResponse['data'],
-      );
-    }else {
-      return NetworkResponse(
-          isSuccess: false,
-          statusCode: response.statusCode,
-          responseData: decodedResponse,
-          msg: decodedResponse['data'] ?? 'Something Went Wrong'
-      );
+    } on TimeoutException {
+      return _failure('The server took too long to respond. Try again.');
+    } on http.ClientException {
+      return _failure('Could not connect to MEDBLOCKS. Check your connection.');
+    } on FormatException {
+      return _failure('The server returned an unreadable response.');
     }
   }
 
-  Future<NetworkResponse> postRequest(String url,
-      {Map<String, dynamic>? body, String? token}) async {
-                                                                                  log(url);
-                                                                                  log(body.toString());
-    Response response = await post(Uri.parse(url),
-        body: jsonEncode(body),
-        headers: {
-          'token': (token ?? AuthController.token).toString(),
-          'Content-type': 'application/json'
-        });
-                                                                                  log(response.statusCode.toString());
-                                                                                  log(response.body.toString());
-
-    final decodedResponse = jsonDecode(response.body);
-
-    if (response.statusCode == 200 && decodedResponse["msg"] == "success") {
-      return NetworkResponse(
-        isSuccess: true,
-        statusCode: response.statusCode,
-        responseData: decodedResponse,
-      );
-    } else if (response.statusCode == 401) {
-      AuthController.goToLogIn();
-      return NetworkResponse(
+  NetworkResponse _failure(String message, [int status = 0]) => NetworkResponse(
         isSuccess: false,
-        statusCode: response.statusCode,
-        responseData: decodedResponse,
-        msg: decodedResponse['data'],
+        statusCode: status,
+        responseData: const <String, dynamic>{},
+        msg: message,
       );
-    } else {
-      return NetworkResponse(
-        isSuccess: false,
-        statusCode: response.statusCode,
-        responseData: decodedResponse,
-        msg: decodedResponse['data'],
-      );
-    }
-  }
 }
