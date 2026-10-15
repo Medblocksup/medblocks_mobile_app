@@ -10,16 +10,22 @@ class SendOtpController extends GetxController {
   String _message = '';
 
   String get message => _message;
+  bool localDelivery = false;
 
   Future<bool> sendOtp(String email) async {
     _inProgress = true;
     update();
 
     final NetworkResponse networkResponse =
-        await NetworkCaller().getRequest(Urls.sendOtpUrl(email));
+        await NetworkCaller().postRequest(
+          Urls.sendOtp,
+          body: {'email': email},
+          redirectOnUnauthorized: false,
+        );
     _inProgress = false;
 
     if (networkResponse.isSuccess) {
+      localDelivery = networkResponse.responseData['delivery'] == 'local_log';
       update();
 
       return true;
