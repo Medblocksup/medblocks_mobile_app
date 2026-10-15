@@ -10,9 +10,9 @@ class ProductDetailsController extends GetxController {
 
   bool get inProgress => _inProgress;
 
-  String _msg = "Something Went Wrong!!";
+  String? _error;
 
-  String get msg => _msg;
+  String? get error => _error;
 
   ProductDetailsModel productDetailsModel = ProductDetailsModel();
 
@@ -21,6 +21,8 @@ class ProductDetailsController extends GetxController {
 
   Future<bool> getProductDetails(int productId) async {
     _inProgress = true;
+    _error = null;
+    productDetailsModel = ProductDetailsModel();
     update();
 
     NetworkResponse networkResponse =
@@ -28,12 +30,12 @@ class ProductDetailsController extends GetxController {
     _inProgress = false;
     if (networkResponse.isSuccess &&
         networkResponse.responseData["msg"] == "success") {
-      update();
       productDetailsModel =
           ProductDetailsModel.fromJson(networkResponse.responseData);
+      update();
       return true;
     } else {
-      _msg = networkResponse.msg;
+      _error = networkResponse.msg;
       update();
       return false;
     }
