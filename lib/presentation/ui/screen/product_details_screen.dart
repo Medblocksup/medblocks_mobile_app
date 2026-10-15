@@ -1,20 +1,14 @@
-import 'package:flutter/widgets.dart';
 import 'package:medical_app/data/models/product_details_data.dart';
-import 'package:medical_app/presentation/state_holders/add_to_cart_controller.dart';
-import 'package:medical_app/presentation/state_holders/auth_controller.dart';
 import 'package:medical_app/presentation/state_holders/product_details_controller.dart';
-import 'package:medical_app/presentation/ui/screen/auth/verify_email_screen.dart';
 import 'package:medical_app/presentation/ui/utility/app_colors.dart';
-import 'package:medical_app/presentation/ui/utility/utils.dart';
-import 'package:medical_app/presentation/ui/widgets/circular_progress_indicator.dart';
 import 'package:medical_app/presentation/ui/widgets/product_details/product_image_carousel.dart';
 import 'package:medical_app/presentation/ui/widgets/product_details/review_and_rating.dart';
 import 'package:medical_app/presentation/ui/widgets/shimmer_effect/shimmer_product_details.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:item_count_number_button/item_count_number_button.dart';
 
 import '../../state_holders/wishlist_controller.dart';
+import 'coming_soon_screen.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   final int productId;
@@ -26,12 +20,6 @@ class ProductDetailScreen extends StatefulWidget {
 }
 
 class _ProductDetailScreenState extends State<ProductDetailScreen> {
-  ValueNotifier<int> noOfCartItem = ValueNotifier(1);
-
-  String? _selectedColor = "Red";
-
-  String? _selectedSize = "X";
-
   @override
   void initState() {
     Get.find<ProductDetailsController>().getProductDetails(widget.productId);
@@ -63,7 +51,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(.05),
+                    color: Colors.black.withValues(alpha: .05),
                     blurRadius: 10,
                     offset: const Offset(0, 3),
                   )
@@ -100,16 +88,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(.05),
+                    color: Colors.black.withValues(alpha: .05),
                     blurRadius: 10,
                   )
                 ],
               ),
               child: IconButton(
                 onPressed: () async {
-                  final bool result =
-                  await Get.find<WishlistController>().addToWishList(widget.productId,context);
-
+                  await Get.find<WishlistController>().addToWishList(
+                    widget.productId,
+                    context,
+                  );
                 },
                 icon: const Icon(
                   Icons.favorite_border_rounded,
@@ -126,9 +115,19 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
         if (controller.inProgress) {
           return SimmerProductDetails();
-        } else if (data!.isEmpty) {
-          return const Center(
-            child: Text('Didn\'t get data'),
+        }
+        if (data == null || data.isEmpty) {
+          return Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(controller.error ?? 'Product details are unavailable.'),
+                TextButton(
+                  onPressed: () => controller.getProductDetails(widget.productId),
+                  child: const Text('Try again'),
+                ),
+              ],
+            ),
           );
         }
         return Column(
@@ -145,7 +144,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         borderRadius: BorderRadius.circular(26),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(.06),
+                            color: Colors.black.withValues(alpha: .06),
                             blurRadius: 18,
                             offset: const Offset(0, 6),
                           )
@@ -154,15 +153,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       child: ProductImageCarouselWidget(
                         height: Get.height * .32,
                         urls: [
-                          getImage(controller
-                                  .productDetailsData.product!.image!) ??
-                              '',
-                          getImage(controller
-                                  .productDetailsData.product!.image!) ??
-                              '',
-                          getImage(controller
-                                  .productDetailsData.product!.image!) ??
-                              '',
+                          getImage(controller.productDetailsData.product?.image),
                         ],
                       ),
                     ),
@@ -206,8 +197,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ],
           ),
           const SizedBox(height: 16),
-          quantityWidget(),
-          const SizedBox(height: 6),
           reviewAndRatingRow(
             double.parse(productDetails.product?.star.toString() ?? "0"),
             int.parse(productDetails.productId.toString()),
@@ -231,7 +220,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(.08),
+            color: Colors.black.withValues(alpha: .08),
             blurRadius: 25,
             offset: const Offset(0, -5),
           )
@@ -266,56 +255,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             Expanded(
               child: SizedBox(
                 height: 58,
-                child: GetBuilder<AddToCartController>(
-                  builder: (controller) {
-                    return ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        elevation: 0,
-                        backgroundColor: AppColors.primaryColor,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                      ),
-                      onPressed: () async {
-                        if (_selectedColor != null && _selectedSize != null) {
-                          if (Get.find<AuthController>().isTokenNotNull) {
-                            final response = await controller.addToCart(
-                              widget.productId,
-                              colorToString(_selectedColor!),
-                              _selectedSize!,
-                              noOfCartItem.value,
-                            );
-
-                            if (response) {
-                              customToast(context, "Item added to cart");
-                            } else {
-                              customToast(context, "Failed to cart",
-                                  isError: true);
-                            }
-                          } else {
-                            Get.to(() => const VerifyEmailScreen());
-                          }
-                        }
-                      },
-                      child: controller.inProgress
-                          ? const CenterCircularProgressIndicator()
-                          : const Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(Icons.shopping_cart_checkout),
-                                SizedBox(width: 10),
-                                Text(
-                                  "Add to Cart",
-                                  style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w700,
-                                    fontFamily: "mn",
-                                  ),
-                                ),
-                              ],
-                            ),
-                    );
-                  },
+                child: FilledButton.icon(
+                  onPressed: () => Get.to(() => const ComingSoonScreen.pharmacy()),
+                  icon: const Icon(Icons.shopping_cart_outlined),
+                  label: const Text('Coming soon'),
                 ),
               ),
             ),
@@ -343,71 +286,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     }
   }
 
-  String colorToString(String colorCode) {
-    String code = colorCode;
-    if (code == 'MaterialColor(primary value: Color(0xff4caf50))') {
-      return 'Green';
-    }
-    if (code == 'MaterialColor(primary value: Color(0xfff44336))') {
-      return 'Red';
-    } else {
-      return 'White';
-    }
-  }
-
-  Widget quantityWidget() {
-    return ValueListenableBuilder(
-      valueListenable: noOfCartItem,
-      builder: (_, value, __) {
-        return Container(
-          height: 52,
-          width: 145,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: Colors.grey.shade300,
-            ),
-          ),
-          child: Row(
-            children: [
-              IconButton(
-                splashRadius: 20,
-                onPressed: () {
-                  if (noOfCartItem.value > 1) {
-                    noOfCartItem.value--;
-                  }
-                },
-                icon: const Icon(Icons.remove),
-              ),
-              SizedBox(
-                width: 36,
-                child: Center(
-                  child: Text(
-                    "$value",
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-              IconButton(
-                splashRadius: 20,
-                onPressed: () {
-                  if (noOfCartItem.value < 10) {
-                    noOfCartItem.value++;
-                  }
-                },
-                icon: const Icon(Icons.add),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
   Widget descriptionCard(ProductDetailsDataModel productDetails) {
     return Container(
       padding: const EdgeInsets.all(20),
@@ -416,7 +294,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         borderRadius: BorderRadius.circular(22),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(.05),
+            color: Colors.black.withValues(alpha: .05),
             blurRadius: 20,
             offset: const Offset(0, 6),
           )
