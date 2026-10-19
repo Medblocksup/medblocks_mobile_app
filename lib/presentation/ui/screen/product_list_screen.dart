@@ -1,7 +1,6 @@
 import 'package:medical_app/data/models/product_list_model.dart';
 import 'package:medical_app/presentation/state_holders/product_controller.dart';
 import 'package:medical_app/presentation/ui/widgets/product_card.dart';
-import 'package:medical_app/presentation/ui/widgets/shimmer_effect/shimmer_grid_view.dart';
 import 'package:medical_app/presentation/ui/widgets/shimmer_effect/shimmer_product_list_grid_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -25,24 +24,22 @@ class ProductListScreen extends StatefulWidget {
 }
 
 class _ProductListScreenState extends State<ProductListScreen> {
-  bool isCategory = false;
+  bool get loadsProducts => widget.categoryId != null || widget.brandId != null;
 
   @override
   void initState() {
-    if (widget.categoryId != null || widget.brandId != null) {
-      if (widget.categoryId != null) {
-        Get.find<ProductController>()
-            .getProductListByCategory(categoryId: widget.categoryId!);
-        isCategory = true;
-      } else {
-        Get.find<ProductController>()
-            .getProductListByBrands(brandId: widget.brandId!);
-        isCategory = true;
-      }
-    } else {
-      isCategory = false;
-    }
     super.initState();
+    _load();
+  }
+
+  void _load() {
+    final categoryId = widget.categoryId;
+    final brandId = widget.brandId;
+    if (categoryId != null) {
+      Get.find<ProductController>().getProductListByCategory(categoryId: categoryId);
+    } else if (brandId != null) {
+      Get.find<ProductController>().getProductListByBrands(brandId: brandId);
+    }
   }
 
   @override
@@ -66,35 +63,32 @@ class _ProductListScreenState extends State<ProductListScreen> {
       body: Padding(
         padding: const EdgeInsets.all(12.0),
         child: GetBuilder<ProductController>(builder: (controller) {
-          return Visibility(
-            visible: controller.inProgress == false,
-            replacement: const ShimmerProductListGridView(),
-            child: Visibility(
-              visible: isCategory
-                  ? controller.productListModel.productList?.isNotEmpty ?? false
-                  : widget.productListModel?.productList?.isNotEmpty ?? false,
-              replacement: const Center(
-                child: Text('No Products',style: TextStyle(fontSize: 15,fontFamily: 'mn'),),
+          if (loadsProducts && controller.inProgress) {
+            return const ShimmerProductListGridView();
+          }
+          final products = (loadsProducts ? controller.productListModel : widget.productListModel)
+                  ?.productList ?? [];
+          if (products.isEmpty) {
+            final error = loadsProducts ? controller.error : null;
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(error ?? 'No products available.'),
+                  if (error != null) TextButton(onPressed: _load, child: const Text('Try again')),
+                ],
               ),
-              child: GridView.builder(
-                itemCount: isCategory
-                    ? controller.productListModel.productList?.length ?? 0
-                    : widget.productListModel?.productList?.length ?? 0,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  childAspectRatio: 0.52,
-                  mainAxisSpacing: 4,
-                  crossAxisSpacing: 5
-                ),
-                itemBuilder: (context, index) {
-                  return ProductCard(
-                    productModel: isCategory
-                        ? controller.productListModel.productList![index]
-                        : widget.productListModel!.productList![index],
-                  );
-                },
-              ),
+            );
+          }
+          return GridView.builder(
+            itemCount: products.length,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              mainAxisExtent: ProductCard.heightFor(context),
+              mainAxisSpacing: 4,
+              crossAxisSpacing: 5,
             ),
+            itemBuilder: (_, index) => ProductCard(productModel: products[index]),
           );
         }),
       ),
