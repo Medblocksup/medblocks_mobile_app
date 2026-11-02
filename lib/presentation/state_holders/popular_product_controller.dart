@@ -21,19 +21,21 @@ class PopularProductController extends GetxController {
     _inProgress = true;
     update();
 
-    NetworkResponse networkResponse =
-        await NetworkCaller().getRequest(Urls.popularProductList);
-    _inProgress = false;
-    if (networkResponse.isSuccess &&
-        networkResponse.responseData["msg"] == "success") {
-      update();
-      _productListModel =
-          ProductListModel.fromJson(networkResponse.responseData);
-      return true;
-    } else {
+    try {
+      final NetworkResponse networkResponse =
+          await NetworkCaller().getRequest(Urls.popularProductList);
+      if (networkResponse.isSuccess) {
+        _productListModel = ProductListModel.fromJson(networkResponse.responseData);
+        return true;
+      }
       _msg = networkResponse.msg;
-      update();
       return false;
+    } catch (_) {
+      _msg = 'Popular products are unavailable.';
+      return false;
+    } finally {
+      _inProgress = false;
+      update();
     }
   }
 }
