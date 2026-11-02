@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 import 'package:medical_app/data/models/profile.dart';
 import 'package:medical_app/presentation/ui/screen/auth/verify_email_screen.dart';
 import 'package:get/get.dart';
@@ -22,7 +21,6 @@ class AuthController extends GetxController {
   Future<void> initialize() async {
     token = await _getToken();
    profile = await _getProfile();
-   log(profile?.data?.cusName?? " null Profile");
 
   }
 
@@ -50,8 +48,10 @@ class AuthController extends GetxController {
 
   static Future<void> clearAuthData() async {
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
-    sharedPreferences.clear();
-    token = null ;
+    await sharedPreferences.remove('token');
+    await sharedPreferences.remove('userInfo');
+    token = null;
+    profile = null;
   }
 
   static Future<void> goToLogIn() async{
