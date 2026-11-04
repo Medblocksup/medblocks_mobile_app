@@ -1,42 +1,35 @@
+import 'package:get/get.dart';
 import 'package:medical_app/data/models/category_list_model.dart';
-import 'package:medical_app/data/models/network_response.dart';
 import 'package:medical_app/data/services/network_caller.dart';
 import 'package:medical_app/data/utilities/urls.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 
 class CategoryListController extends GetxController {
   bool _inProgress = false;
-
   bool get inProgress => _inProgress;
 
-  String _msg = "Something Went Wrong!!";
-
-  String get msg => _msg;
+  String? _error;
+  String? get error => _error;
 
   CategoryListModel _categoryListModel = CategoryListModel();
-
   CategoryListModel get categoryListModel => _categoryListModel;
 
   Future<bool> getCategoryList() async {
+    if (_inProgress) return false;
     _inProgress = true;
+    _error = null;
     update();
 
-    NetworkResponse networkResponse =
-        await NetworkCaller().getRequest(Urls.category);
-    _inProgress = false;
-    if (networkResponse.isSuccess &&
-        networkResponse.responseData["msg"] == "success") {
-      update();
-      _categoryListModel =
-          CategoryListModel.fromJson(networkResponse.responseData);
-
-
-
+    try {
+      final response = await NetworkCaller().getRequest(Urls.category);
+      if (!response.isSuccess) {
+        _error = response.msg;
+        return false;
+      }
+      _categoryListModel = CategoryListModel.fromJson(response.responseData);
       return true;
-    } else {
-      _msg = networkResponse.msg;
+    } finally {
+      _inProgress = false;
       update();
-      return false;
     }
   }
 }
