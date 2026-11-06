@@ -1,215 +1,123 @@
-import 'package:medical_app/data/models/product_model.dart';
-import 'package:medical_app/presentation/state_holders/wishlist_controller.dart';
-import 'package:medical_app/presentation/ui/screen/product_details_screen.dart';
-import 'package:medical_app/presentation/ui/utility/app_colors.dart';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:medical_app/data/models/product_model.dart';
+import 'package:medical_app/data/utilities/urls.dart';
+import 'package:medical_app/presentation/state_holders/wishlist_controller.dart';
+import 'package:medical_app/presentation/ui/screen/coming_soon_screen.dart';
+import 'package:medical_app/presentation/ui/screen/product_details_screen.dart';
+import 'package:medical_app/presentation/ui/utility/app_colors.dart';
 
 class ProductCard extends StatelessWidget {
+  const ProductCard({super.key, required this.productModel, this.isWishProduct});
+
   final ProductModel productModel;
   final bool? isWishProduct;
 
-  const ProductCard({
-    super.key,
-    required this.productModel,
-    this.isWishProduct,
-  });
+  static double heightFor(BuildContext context) {
+    final additionalTextHeight = MediaQuery.textScalerOf(context).scale(14) - 14;
+    return 220 + math.max(0.0, additionalTextHeight) * 4;
+  }
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(18),
-      onTap: () {
-        Get.to(
-              () => ProductDetailScreen(
-            productId: productModel.id!.toInt(),
-          ),
-        );
-      },
-      child: Container(
-        width: 150,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(
-            color: const Color(0xffEEF2F7),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(.04),
-              blurRadius: 14,
-              offset: const Offset(0, 5),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            /// IMAGE
-            Stack(
-              children: [
-                Container(
-                  height: 105,
-                  // width: 200,
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.all(2),
-                  child: Image.network(
-                    "https://medblocks.appsowk.org/${productModel.image}",
-                    fit: BoxFit.cover,
-                  ),
-                ),
-
-                /// Favourite
-                Positioned(
-                  top: 8,
-                  right: 8,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(30),
-                    onTap: () async {
-                      if (isWishProduct == true) {
-                        await Get.find<WishlistController>()
-                            .deleteFromWishList(productModel.id!.toInt());
-                      } else {
-                        await Get.find<WishlistController>()
-                            .addToWishList(
-                          productModel.id!.toInt(),
-                          context,
-                        );
-                      }
-                    },
-                    child: Container(
-                      width: 30,
-                      height: 30,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(.08),
-                            blurRadius: 8,
-                          ),
-                        ],
-                      ),
-                      child: Icon(
-                        isWishProduct == true
-                            ? Icons.favorite
-                            : Icons.favorite_border_rounded,
-                        size: 18,
-                        color: AppColors.primaryColor,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-
-            Expanded(
-              child: Padding(
-                padding:
-                const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+    final id = productModel.id?.toInt();
+    final isSaved = isWishProduct == true;
+    final image = Urls.media(productModel.image);
+    return SizedBox(
+      width: 150,
+      child: Card(
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: id == null ? null : () => Get.to(() => ProductDetailScreen(productId: id)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: Stack(
+                  fit: StackFit.expand,
                   children: [
-                    /// Badge
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: const Color(0xffECFDF5),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Text(
-                        "In Stock",
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: Color(0xff059669),
-                          fontWeight: FontWeight.w600,
+                    Padding(
+                      padding: const EdgeInsets.all(4),
+                      child: image.isEmpty
+                          ? const Icon(Icons.medication_outlined)
+                          : Image.network(
+                              image,
+                              fit: BoxFit.contain,
+                              errorBuilder: (_, __, ___) => const Icon(Icons.medication_outlined),
+                            ),
+                    ),
+                    if (id != null)
+                      Positioned(
+                        top: 4,
+                        right: 4,
+                        child: IconButton(
+                          tooltip: isSaved ? 'Remove from saved' : 'Save product',
+                          style: IconButton.styleFrom(backgroundColor: Colors.white),
+                          onPressed: () async {
+                            final controller = Get.find<WishlistController>();
+                            if (isSaved) {
+                              await controller.deleteFromWishList(id);
+                            } else {
+                              await controller.addToWishList(id, context);
+                            }
+                          },
+                          icon: Icon(
+                            isSaved ? Icons.favorite : Icons.favorite_border_rounded,
+                            color: AppColors.primaryColor,
+                            size: 18,
+                          ),
                         ),
                       ),
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    /// Title
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 4, 8, 6),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      productModel.title ?? "",
+                      productModel.stock == 1 ? 'In stock' : 'Out of stock',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      productModel.title ?? '',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xff1E293B),
-                        height: 1.35,
-                        fontFamily: "mn",
-                      ),
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                     ),
-
-                    // const Spacer(),
-
-                    /// Rating
-                    // Row(
-                    //   children: [
-                    //     const Icon(
-                    //       Icons.star_rounded,
-                    //       color: Colors.amber,
-                    //       size: 15,
-                    //     ),
-                    //     const SizedBox(width: 4),
-                    //     Text(
-                    //       productModel.star.toString(),
-                    //       style: const TextStyle(
-                    //         fontSize: 12,
-                    //         color: Color(0xff64748B),
-                    //         fontWeight: FontWeight.w500,
-                    //       ),
-                    //     ),
-                    //   ],
-                    // ),
-
-                    const SizedBox(height: 5),
-
-                    /// Price + Add
                     Row(
                       children: [
                         Expanded(
                           child: Text(
-                            "€ ${productModel.price}",
+                            '€ ${productModel.price ?? ''}',
+                            maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.primaryColor,
-                              fontFamily: "mn",
-                            ),
+                            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                           ),
                         ),
-
-                        InkWell(
-                          borderRadius: BorderRadius.circular(10),
-                          onTap: () {
-                            // Add to cart
-                          },
-                          child: Container(
-                            width: 28,
-                            height: 28,
-                            decoration: BoxDecoration(
-                              color: AppColors.primaryColor,
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: const Icon(
-                              Icons.add,
-                              color: Colors.white,
-                              size: 18,
-                            ),
-                          ),
+                        IconButton(
+                          tooltip: 'E-pharmacy',
+                          visualDensity: VisualDensity.compact,
+                          constraints: const BoxConstraints.tightFor(width: 32, height: 36),
+                          padding: EdgeInsets.zero,
+                          icon: const Icon(Icons.add_circle, color: AppColors.primaryColor, size: 20),
+                          onPressed: () => Get.to(() => const ComingSoonScreen.pharmacy()),
                         ),
                       ],
-                    )
+                    ),
                   ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
