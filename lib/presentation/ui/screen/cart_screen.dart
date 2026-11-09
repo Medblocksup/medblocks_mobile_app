@@ -26,9 +26,9 @@ class _CartScreenState extends State<CartScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () {
-        return Get.find<BottomNavController>().changeIndex(0);
+    return PopScope<Object?>(
+      onPopInvokedWithResult: (_, __) {
+        Get.find<BottomNavController>().changeIndex(0);
       },
       child: Scaffold(
         appBar: AppBar(
@@ -167,7 +167,7 @@ class _CartScreenState extends State<CartScreen> {
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(.06),
+              color: Colors.black.withValues(alpha: .06),
               blurRadius: 20,
               offset: const Offset(0, -2),
             ),
