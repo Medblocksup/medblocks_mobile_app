@@ -25,9 +25,10 @@ class _WishListScreenState extends State<WishListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () {
-        return Get.find<BottomNavController>().changeIndex(0);
+    return PopScope<Object?>(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) Get.find<BottomNavController>().changeIndex(0);
       },
       child: Scaffold(
         appBar: AppBar(
@@ -133,9 +134,9 @@ class _WishListScreenState extends State<WishListScreen> {
           return GridView.builder(
             padding: const EdgeInsets.only(top: 10, bottom: 20),
             itemCount: controller.wishlistProductModel.data!.length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 3,
-              childAspectRatio: .526,
+              mainAxisExtent: ProductCard.heightFor(context),
               crossAxisSpacing: 2,
               mainAxisSpacing: 6,
             ),
