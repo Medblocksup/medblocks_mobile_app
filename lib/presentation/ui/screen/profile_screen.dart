@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:medical_app/presentation/ui/screen/account_screen.dart';
 
-import '../../../data/models/profile.dart';
 import '../../state_holders/auth_controller.dart';
 import '../../state_holders/read_profile_data_controller.dart';
 import '../utility/app_colors.dart';
 import 'auth/verify_email_screen.dart';
+import 'privacy_policy_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -47,7 +48,7 @@ class ProfileScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(22),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(.04),
+                    color: Colors.black.withValues(alpha: .04),
                     blurRadius: 16,
                     offset: const Offset(0, 6),
                   ),
@@ -118,7 +119,11 @@ class ProfileScreen extends StatelessWidget {
             _menuTile(
               icon: Icons.privacy_tip_outlined,
               title: "Privacy Policy",
-              onTap: () {},
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const PrivacyPolicyScreen(),
+                ),
+              ),
             ),
 
             const SizedBox(height: 12),
@@ -126,7 +131,35 @@ class ProfileScreen extends StatelessWidget {
             _menuTile(
               icon: Icons.support_agent_outlined,
               title: "Support",
-              onTap: () {},
+              onTap: () {
+                const supportEmail = 'Medblocksfr@gmail.com';
+                showDialog<void>(
+                  context: context,
+                  builder: (dialogContext) => AlertDialog(
+                    title: const Text('Support'),
+                    content: const SelectableText(supportEmail),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.of(dialogContext).pop(),
+                        child: const Text('Close'),
+                      ),
+                      TextButton(
+                        onPressed: () async {
+                          await Clipboard.setData(
+                            const ClipboardData(text: supportEmail),
+                          );
+                          if (!dialogContext.mounted || !context.mounted) return;
+                          Navigator.of(dialogContext).pop();
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Support email copied')),
+                          );
+                        },
+                        child: const Text('Copy email'),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
 
             const SizedBox(height: 12),
