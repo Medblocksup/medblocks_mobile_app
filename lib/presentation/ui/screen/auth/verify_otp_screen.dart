@@ -28,8 +28,8 @@ class _VerifyOTPScreenState extends State<VerifyOTPScreen> {
 
   @override
   void initState() {
-    _timeDecreaseController.decreaseSeconds(1);
     super.initState();
+    _timeDecreaseController.start();
   }
 
   @override
@@ -58,7 +58,7 @@ class _VerifyOTPScreenState extends State<VerifyOTPScreen> {
                           borderRadius: BorderRadius.circular(30),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(.05),
+                              color: Colors.black.withValues(alpha: .05),
                               blurRadius: 20,
                               offset: const Offset(0, 8),
                             ),
@@ -87,7 +87,9 @@ class _VerifyOTPScreenState extends State<VerifyOTPScreen> {
 
                     const SizedBox(height: 8),
 
-                    RichText(
+                    if (Get.find<SendOtpController>().localDelivery)
+                      const Text('Local demo code: see medblocks-demo-mail.log on the computer.')
+                    else RichText(
                       text: TextSpan(
                         style: const TextStyle(
                           fontFamily: 'mn',
@@ -114,6 +116,7 @@ class _VerifyOTPScreenState extends State<VerifyOTPScreen> {
                     PinCodeTextField(
                       appContext: context,
                       controller: otpTEController,
+                      autoDisposeControllers: false,
                       length: 6,
                       keyboardType: TextInputType.number,
                       animationType: AnimationType.fade,
@@ -167,8 +170,7 @@ class _VerifyOTPScreenState extends State<VerifyOTPScreen> {
                                 if (response) {
                                   if (verifyController
                                       .shouldNavigateCompleteProfile) {
-                                    Get.to(() =>
-                                    const CompleteProfileScreen());
+                                    Get.to(() => CompleteProfileScreen(token: verifyController.token));
                                   } else {
                                     Get.offAll(() =>
                                     const MainBottomNavScreen());
@@ -236,15 +238,20 @@ class _VerifyOTPScreenState extends State<VerifyOTPScreen> {
                                 .sendOtp(widget.email);
 
                             if (result) {
+                              if (!mounted) return;
+                              otpTEController.clear();
+                              timerController.start();
                               Get.snackbar(
                                 "OTP Resent",
-                                "A new verification code has been sent.",
+                                Get.find<SendOtpController>().localDelivery
+                                    ? "See medblocks-demo-mail.log on the computer."
+                                    : "A new verification code has been sent.",
                                 snackPosition: SnackPosition.BOTTOM,
                               );
                             } else {
                               Get.snackbar(
                                 "Failed",
-                                "Unable to resend OTP",
+                                Get.find<SendOtpController>().message,
                                 backgroundColor: Colors.red,
                                 colorText: Colors.white,
                               );
@@ -280,7 +287,7 @@ class _VerifyOTPScreenState extends State<VerifyOTPScreen> {
   @override
   void dispose() {
     otpTEController.dispose();
-    _timeDecreaseController.dispose(); // ONLY if you created it in this screen
+    _timeDecreaseController.stop();
     super.dispose();
   }
 }
