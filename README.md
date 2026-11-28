@@ -33,6 +33,7 @@ Flutter (Dart) et API Laravel.
 ## Historique des versions
 | Version | Date | Contenu |
 |---|---|---|
+| 1.1.0 | 26/11/2026 | lecture QR et GS1, vérification de lots et historique récent |
 | 1.0.6 | 08/08/2026 | refonte d'interface, pages 16 KB |
 | 1.0.3 | 12/06/2025 | corrections, publication Play Store |
 | 1.0.2 | 15/04/2025 | corrections d'interface |
