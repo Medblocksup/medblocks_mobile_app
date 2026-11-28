@@ -28,21 +28,20 @@ Flutter (Dart) et API Laravel.
 | `lib/presentation/ui/screen` | écrans |
 | `lib/presentation/ui/widgets` | composants réutilisables |
 | `lib/assets` | polices et images |
-| `docs` | documentation technique |
 | `test` | tests unitaires |
 
 ## Historique des versions
 | Version | Date | Contenu |
 |---|---|---|
-| 1.0.6 | 11/08/2026 | refonte d'interface, pages 16 KB |
+| 1.0.6 | 08/08/2026 | refonte d'interface, pages 16 KB |
 | 1.0.3 | 12/06/2025 | corrections, publication Play Store |
 | 1.0.2 | 15/04/2025 | corrections d'interface |
 | 1.0.1 | 15/04/2025 | première publication, fonctions e-pharmacie |
 
 ## Limites connues
-- Le serveur recherche le lot à partir des identifiants GS1 (01) et (10).
-- Le registre blockchain reste à connecter. Les réponses de démonstration
-  sont identifiées dans l’application.
+- Lecture GS1 limitée à la recherche d’un lot à partir du GTIN (01) et du lot (10).
+- Vérification des lots en démonstration ; registre Fabric de production à connecter.
+- Pas d’intégration avec les logiciels de caisse.
 
 ## Configuration locale
 `android/app/keystore.properties` et `android_jks/` ne sont pas versionnés.
