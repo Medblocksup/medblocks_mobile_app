@@ -3,7 +3,7 @@ import 'package:medical_app/data/models/network_response.dart';
 import 'package:medical_app/data/models/wishlist_product_model.dart';
 import 'package:medical_app/data/services/network_caller.dart';
 import 'package:medical_app/data/utilities/urls.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:get/get.dart';
 import 'package:medical_app/presentation/ui/utility/utils.dart';
 
 class WishlistController extends GetxController {
@@ -29,13 +29,13 @@ class WishlistController extends GetxController {
     if (networkResponse.isSuccess &&
         networkResponse.responseData["msg"] == "success") {
       update();
-      if (context.mounted) customToast(context, "Added to wishlist");
+      if (context.mounted) customToast(context, "Added to wishlist".tr);
       return true;
     } else {
       _msg = networkResponse.msg;
       update();
       if (context.mounted) {
-        customToast(context, "Failed to add in wishlist", isError: true);
+        customToast(context, "Failed to add in wishlist".tr, isError: true);
       }
       return false;
     }

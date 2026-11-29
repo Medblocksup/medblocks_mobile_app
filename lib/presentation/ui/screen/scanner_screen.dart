@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
 
 import '../widgets/app_theme_data.dart';
@@ -11,9 +12,14 @@ import '../utility/app_colors.dart';
 import 'medicine_result_screen.dart';
 
 class ScannerScreen extends StatefulWidget {
-  const ScannerScreen({super.key, this.startInBarcodeMode = false});
+  const ScannerScreen({
+    super.key,
+    this.startInBarcodeMode = false,
+    this.onBack,
+  });
 
   final bool startInBarcodeMode;
+  final VoidCallback? onBack;
 
   @override
   State<ScannerScreen> createState() => _ScannerScreenState();
@@ -109,7 +115,7 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
 
   void _onBarcode(Barcode barcode) {
     final code = barcode.code;
-    if (_working || _paused || code == null || code.isEmpty) return;
+    if (!mounted || _working || _paused || code == null || code.isEmpty) return;
 
     final format = switch (barcode.format) {
       BarcodeFormat.qrcode => 'qr',
@@ -159,6 +165,7 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
         }
       }
       if (!mounted) return;
+      setState(() => _working = false);
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => MedicineResultScreen(result: result, package: package),
@@ -172,7 +179,7 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
         });
       }
     } finally {
-      if (mounted) setState(() => _working = false);
+      if (mounted && _working) setState(() => _working = false);
     }
   }
 
@@ -203,7 +210,10 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
   Widget build(BuildContext context) {
     final retry = _retry;
     return Scaffold(
-      appBar: medicineAppBar('Scan'),
+      appBar: medicineAppBar(
+        'Scan'.tr,
+        leading: widget.onBack == null ? null : BackButton(onPressed: widget.onBack),
+      ),
       backgroundColor: AppColors.bgColor,
       body: SafeArea(
         top: false,
@@ -217,6 +227,7 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
+                      const ColoredBox(color: AppColors.whiteColor),
                       if (_cameraEnabled)
                         QRView(
                           key: _cameraKey,
@@ -232,18 +243,35 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
                             borderWidth: 4,
                           ),
                         ),
-                      if (!_cameraEnabled)
+                      if (_working)
+                        ColoredBox(
+                          color: AppColors.whiteColor,
+                          child: Center(
+                            child: CircularProgressIndicator(
+                              semanticsLabel: 'Checking the registry'.tr,
+                            ),
+                          ),
+                        )
+                      else if (!_cameraEnabled)
                         Center(
                           child: FilledButton.icon(
                             onPressed: _requestingPermission ? null : _requestPermission,
                             icon: const Icon(Icons.videocam_outlined),
-                            label: Text(_requestingPermission ? 'Requesting access…' : 'Enable camera'),
+                            label: Text((_requestingPermission
+                                ? 'Requesting access…'
+                                : 'Enable camera').tr),
                           ),
-                        ),
-                      if (_working)
-                        const ColoredBox(
-                          color: Colors.black45,
-                          child: Center(child: CircularProgressIndicator()),
+                        )
+                      else if (_paused)
+                        ColoredBox(
+                          color: AppColors.whiteColor,
+                          child: Center(
+                            child: FilledButton.icon(
+                              onPressed: _resume,
+                              icon: const Icon(Icons.qr_code_scanner),
+                              label: Text('Scan another code'.tr),
+                            ),
+                          ),
                         ),
                     ],
                   ),
@@ -251,9 +279,9 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
               ),
               const SizedBox(height: 16),
               SegmentedButton<bool>(
-                segments: const [
-                  ButtonSegment(value: true, label: Text('QR code')),
-                  ButtonSegment(value: false, label: Text('Barcode')),
+                segments: [
+                  ButtonSegment(value: true, label: Text('QR code'.tr)),
+                  ButtonSegment(value: false, label: Text('Barcode'.tr)),
                 ],
                 showSelectedIcon: false,
                 selected: {_qrMode},
@@ -266,23 +294,21 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
               ),
               const SizedBox(height: 12),
               Text(
-                _permissionDenied
+                (_permissionDenied
                     ? 'Allow camera access in Settings to scan the package.'
                     : !_cameraEnabled
                         ? 'Enable the camera to scan the package.'
                         : _message ??
-                        (_qrMode
-                            ? 'Point the camera at the QR code.'
-                            : 'Point the camera at the DataMatrix or barcode.'),
+                            (_qrMode
+                                ? 'Point the camera at the QR code.'
+                                : 'Point the camera at the DataMatrix or barcode.')).tr,
                 textAlign: TextAlign.center,
               ),
               if (!_working && retry != null)
                 TextButton(
                   onPressed: () => _verify(retry),
-                  child: const Text('Try again'),
+                  child: Text('Try again'.tr),
                 ),
-              if (!_working && _paused)
-                TextButton(onPressed: _resume, child: const Text('Scan another code')),
             ],
           ),
         ),
@@ -314,24 +340,25 @@ class _LotDialogState extends State<_LotDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: const Text('Enter the batch number'),
+        title: Text('Enter the batch number'.tr),
         content: TextField(
           controller: _controller,
           autofocus: true,
           maxLength: 20,
           textInputAction: TextInputAction.done,
           onSubmitted: (_) => _submit(),
-          decoration: const InputDecoration(
-            labelText: 'Batch / LOT',
-            helperText: 'Look for the number next to LOT on the packaging.',
+          decoration: InputDecoration(
+            labelText: 'Batch / LOT'.tr,
+            helperText: 'Look for the number next to LOT on the packaging.'.tr,
+            helperMaxLines: 3,
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text('Cancel'.tr),
           ),
-          FilledButton(onPressed: _submit, child: const Text('Check')),
+          FilledButton(onPressed: _submit, child: Text('Check'.tr)),
         ],
       );
 }

@@ -15,12 +15,14 @@ import 'package:medical_app/presentation/state_holders/auth_controller.dart';
 import 'package:medical_app/presentation/state_holders/bottom_nav_controller.dart';
 import 'package:medical_app/presentation/state_holders/complete_profile_controller.dart';
 import 'package:medical_app/presentation/ui/screen/auth/complete_profile_screen.dart';
+import 'package:medical_app/presentation/ui/screen/auth/verify_email_screen.dart';
 import 'package:medical_app/presentation/ui/screen/home_screen.dart';
 import 'package:medical_app/presentation/ui/screen/main_bottom_nav_screen.dart';
 import 'package:medical_app/presentation/ui/screen/scanner_screen.dart';
 import 'package:medical_app/presentation/ui/screen/medicine_result_screen.dart';
 import 'package:medical_app/presentation/ui/screen/privacy_policy_screen.dart';
 import 'package:medical_app/presentation/ui/screen/profile_screen.dart';
+import 'package:medical_app/presentation/ui/utility/app_colors.dart';
 import 'package:medical_app/presentation/ui/widgets/product_card.dart';
 import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -43,10 +45,10 @@ void main() {
     await tester.tap(support);
     await tester.pumpAndSettle();
 
-    expect(find.text('Medblocksfr@gmail.com'), findsOneWidget);
+    expect(find.text('support@medblocks.eu'), findsOneWidget);
     await tester.tap(find.text('Copy email'));
     await tester.pumpAndSettle();
-    expect(copied, 'Medblocksfr@gmail.com');
+    expect(copied, 'support@medblocks.eu');
   });
 
   testWidgets('demo scan result opens the declared batch journey', (tester) async {
@@ -69,6 +71,8 @@ void main() {
     );
 
     expect(find.text('Demo record'), findsOneWidget);
+    expect(tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
+        AppColors.bgColor);
     final journey = find.text('Medicine journey');
     await tester.ensureVisible(journey);
     await tester.tap(journey);
@@ -77,6 +81,13 @@ void main() {
     expect(find.text('Batch DEMO-A24'), findsOneWidget);
     expect(find.text('2026-06-15 · Paris'), findsOneWidget);
     expect(find.text('Demo route'), findsOneWidget);
+    expect(tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor,
+        AppColors.bgColor);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(MedicineJourneyScreen), findsNothing);
+    expect(find.byType(MedicineResultScreen), findsOneWidget);
   });
 
   testWidgets('privacy policy opens from Profile and copies the App Store link', (tester) async {
@@ -169,6 +180,105 @@ void main() {
     await tester.pumpAndSettle();
     expect(requests, 1);
     expect(find.byType(QRView), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('email sign-in can be skipped to Home as a guest', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    Get.testMode = true;
+    addTearDown(() async {
+      Get.reset();
+      Get.testMode = false;
+      await AuthController.clearAuthData();
+    });
+
+    await tester.pumpWidget(GetMaterialApp(
+      initialBinding: ControllerBinder(),
+      home: const MainBottomNavScreen(),
+    ));
+    await tester.pumpAndSettle();
+    final nav = find.byType(BottomNavigationBar);
+    await tester.tap(find.descendant(of: nav, matching: find.text('Doctors')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(of: nav, matching: find.text('Profile')));
+    await tester.pumpAndSettle();
+    expect(find.byType(VerifyEmailScreen), findsOneWidget);
+
+    final guest = find.widgetWithText(OutlinedButton, 'Continue as guest');
+    await tester.ensureVisible(guest);
+    await tester.tap(guest);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(VerifyEmailScreen), findsNothing);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(Get.find<BottomNavController>().selectedIndex, 0);
+    expect(AuthController.token, isNull);
+  });
+
+  testWidgets('Android back returns from Scan to its previous tab', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    Get.testMode = true;
+    addTearDown(() {
+      Get.reset();
+      Get.testMode = false;
+    });
+
+    await tester.pumpWidget(GetMaterialApp(
+      initialBinding: ControllerBinder(),
+      home: const MainBottomNavScreen(),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(
+      of: find.byType(BottomNavigationBar),
+      matching: find.text('Doctors'),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Scan'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ScannerScreen), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(MainBottomNavScreen), findsOneWidget);
+    expect(find.byType(ScannerScreen), findsNothing);
+    expect(Get.find<BottomNavController>().selectedIndex, 2);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
+  testWidgets('scanner has an opaque surface and an in-app back button', (tester) async {
+    var returned = false;
+    await tester.pumpWidget(MaterialApp(
+      home: ScannerScreen(onBack: () => returned = true),
+    ));
+    await tester.pumpAndSettle();
+
+    final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+    expect(scaffold.backgroundColor, AppColors.bgColor);
+    expect(AppColors.bgColor.a, 1);
+    await tester.tap(find.byType(BackButton));
+    expect(returned, isTrue);
+  });
+
+  testWidgets('scan controls fit on a small screen with large text', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 568));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.pumpWidget(MaterialApp(
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(2)),
+        child: child!,
+      ),
+      home: const ScannerScreen(),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Enable camera'), findsOneWidget);
+    await tester.tap(find.text('Barcode'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<SegmentedButton<bool>>(find.byType(SegmentedButton<bool>)).selected, {false});
     expect(tester.takeException(), isNull);
   });
 

@@ -32,17 +32,17 @@ class _WishListScreenState extends State<WishListScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: AppColors.whiteColor,
+        surfaceTintColor: AppColors.whiteColor,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
-        title: const Text(
-          'Wishlist',
-          style: TextStyle(
+        title: Text(
+          'Wishlist'.tr,
+          style: const TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.w700,
-            color: Color(0xff1E293B),
+            color: AppColors.textColor,
             fontFamily: 'mn',
           ),
         ),
@@ -64,32 +64,32 @@ class _WishListScreenState extends State<WishListScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
 
-                  Icon(
+                  const Icon(
                     Icons.favorite_border_rounded,
                     size: 90,
-                    color: Colors.grey.shade300,
+                    color: AppColors.outlineColor,
                   ),
 
                   const SizedBox(height: 20),
 
-                  const Text(
-                    "Your Wishlist is Empty",
-                    style: TextStyle(
+                  Text(
+                    "Your Wishlist is Empty".tr,
+                    style: const TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
                       fontFamily: "mn",
-                      color: Color(0xff1E293B),
+                      color: AppColors.textColor,
                     ),
                   ),
 
                   const SizedBox(height: 10),
 
                   Text(
-                    "Save your favourite medicines\nand products here.",
+                    "Save your favourite medicines\nand products here.".tr,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 15,
-                      color: Colors.grey.shade600,
+                      color: AppColors.mutedColor,
                       fontFamily: "mn",
                       height: 1.5,
                     ),
@@ -114,12 +114,12 @@ class _WishListScreenState extends State<WishListScreen> {
                     ),
                     icon: const Icon(
                       Icons.shopping_bag_outlined,
-                      color: Colors.white,
+                      color: AppColors.whiteColor,
                     ),
-                    label: const Text(
-                      "Browse Products",
-                      style: TextStyle(
-                        color: Colors.white,
+                    label: Text(
+                      "Browse Products".tr,
+                      style: const TextStyle(
+                        color: AppColors.whiteColor,
                         fontFamily: "mn",
                         fontWeight: FontWeight.w600,
                       ),

@@ -9,30 +9,41 @@ import 'package:get/get.dart';
 
 class BottomNavController extends GetxController {
   int selectedIndex = 0;
-  final List<Widget> screens = [
+  int _tabBeforeScanner = 0;
+
+  late final List<Widget> screens = [
     const HomeScreen(),
-    const ScannerScreen(),
+    ScannerScreen(onBack: closeScanner),
     const ComingSoonScreen.doctors(),
     const WishListScreen(),
     const ProfileScreen(),
   ];
 
   void openScanner({bool barcode = false}) {
-    screens[1] = ScannerScreen(startInBarcodeMode: barcode);
+    screens[1] = ScannerScreen(
+      startInBarcodeMode: barcode,
+      onBack: closeScanner,
+    );
     changeIndex(1);
   }
 
+  void closeScanner() {
+    if (selectedIndex != 1) return;
+    changeIndex(_canOpenTab(_tabBeforeScanner) ? _tabBeforeScanner : 0);
+  }
+
+  bool _canOpenTab(int index) =>
+      (index != 3 && index != 4) || Get.find<AuthController>().isTokenNotNull;
+
   void changeIndex(int value) {
-    if (value == 3 || value == 4) {
-      if (Get.find<AuthController>().isTokenNotNull) {
-        selectedIndex = value;
-        update();
-      } else {
-        AuthController.goToLogIn();
-      }
-    } else {
-      selectedIndex = value;
-      update();
+    if (!_canOpenTab(value)) {
+      AuthController.goToLogIn();
+      return;
     }
+    if (value == 1 && selectedIndex != 1) {
+      _tabBeforeScanner = selectedIndex;
+    }
+    selectedIndex = value;
+    update();
   }
 }

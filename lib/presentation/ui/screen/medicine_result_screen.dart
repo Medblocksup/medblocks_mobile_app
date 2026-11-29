@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../widgets/app_theme_data.dart';
+import '../widgets/product_report_sheet.dart';
 import '../../../data/services/medicine_verification.dart';
 import '../utility/app_colors.dart';
 
@@ -19,23 +21,11 @@ class MedicineResultScreen extends StatefulWidget {
 }
 
 class _MedicineResultScreenState extends State<MedicineResultScreen> {
-  bool _sending = false;
   bool _reported = false;
 
   Future<void> _report() async {
-    setState(() => _sending = true);
-    try {
-      await MedicineVerification.report(widget.package);
-      if (mounted) setState(() => _reported = true);
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not send the report. Try again.')),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _sending = false);
-    }
+    final sent = await showProductReportSheet(context, package: widget.package);
+    if (sent && mounted) setState(() => _reported = true);
   }
 
   @override
@@ -44,13 +34,22 @@ class _MedicineResultScreenState extends State<MedicineResultScreen> {
     final demo = widget.result.status == MedicineStatus.demo ||
         widget.result.status == MedicineStatus.demoNoMatch;
     final (title, icon, color) = switch (widget.result.status) {
-      MedicineStatus.demo => ('Demo record', Icons.info_outline, Colors.blueGrey.shade700),
-      MedicineStatus.demoNoMatch => ('Demo · No match', Icons.info_outline, Colors.blueGrey.shade700),
-      MedicineStatus.verified => ('Verified source', Icons.check_circle_outline, Colors.green.shade800),
+      MedicineStatus.demo => ('Demo record', Icons.info_outline, AppColors.mutedColor),
+      MedicineStatus.demoNoMatch => ('Demo · No match', Icons.info_outline, AppColors.mutedColor),
+      MedicineStatus.verified => ('Verified source', Icons.check_circle_outline, AppColors.successColor),
       _ => ('Suspicious product', Icons.warning_amber_rounded, AppColors.primaryColor),
     };
+    final (labelColor, labelBackground) = switch (widget.result.status) {
+      MedicineStatus.verified => (
+          AppColors.successDarkColor, AppColors.successSurfaceColor,
+        ),
+      MedicineStatus.demo || MedicineStatus.demoNoMatch => (
+          AppColors.mutedColor, AppColors.bgColor,
+        ),
+      _ => (AppColors.primaryDarkColor, AppColors.softColor),
+    };
     return Scaffold(
-      appBar: medicineAppBar('Scan result'),
+      appBar: medicineAppBar('Scan result'.tr),
       backgroundColor: AppColors.bgColor,
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -69,31 +68,27 @@ class _MedicineResultScreenState extends State<MedicineResultScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   ListTile(
-                    tileColor: color.withValues(alpha: .08),
+                    tileColor: labelBackground,
                     leading: Icon(icon, color: color),
                     title: Text(
-                      title,
-                      style: TextStyle(color: color, fontWeight: FontWeight.bold),
+                      title.tr,
+                      style: TextStyle(color: labelColor, fontWeight: FontWeight.bold),
                     ),
                   ),
                   const SizedBox(height: 16),
                   if (batch == null) ...[
-                    Text(demo
+                    Text((demo
                         ? 'This code has no matching record in the demo registry.'
-                        : 'This code does not match a record in the MEDBLOCKS registry. Do not use the product.'),
+                        : 'This code does not match a record in the MEDBLOCKS registry. Do not use the product.').tr),
                     const SizedBox(height: 16),
                     FilledButton(
                       style: FilledButton.styleFrom(backgroundColor: AppColors.primaryColor),
-                      onPressed: _sending || _reported ? null : _report,
+                      onPressed: _reported ? null : _report,
                       child: Text(
-                        _reported
-                            ? 'Report sent'
-                            : _sending
-                                ? 'Sending…'
-                                : 'Report this product',
+                        (_reported ? 'Report sent' : 'Report this product').tr,
                       ),
                     ),
-                    if (!demo) const Text('Ask your pharmacist or call your doctor.'),
+                    if (!demo) Text('Ask your pharmacist or call your doctor.'.tr),
                   ] else ...[
                     _detail('Product', batch['name']),
                     _detail('Manufacturer', batch['manufacturer']),
@@ -110,7 +105,7 @@ class _MedicineResultScreenState extends State<MedicineResultScreen> {
                           builder: (_) => MedicineJourneyScreen(batch: batch),
                         ),
                       ),
-                      child: const Text('Medicine journey'),
+                      child: Text('Medicine journey'.tr),
                     ),
                   ],
                 ],
@@ -127,7 +122,7 @@ class _MedicineResultScreenState extends State<MedicineResultScreen> {
       padding: const EdgeInsets.symmetric(vertical: 7),
       child: Row(
         children: [
-          Expanded(child: Text(label)),
+          Expanded(child: Text(label.tr)),
           Flexible(
             child: Text(
               value?.toString() ?? '—',
@@ -150,7 +145,7 @@ class MedicineJourneyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final events = (batch['journey'] as List<dynamic>? ?? []).cast<Map<String, dynamic>>();
     return Scaffold(
-      appBar: medicineAppBar('Medicine journey'),
+      appBar: medicineAppBar('Medicine journey'.tr),
       backgroundColor: AppColors.bgColor,
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -165,28 +160,28 @@ class MedicineJourneyScreen extends StatelessWidget {
                     batch['name'] as String,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
-                  Text('Batch ${batch['lot']}'),
+                  Text('Batch @lot'.trParams({'lot': batch['lot'].toString()})),
                   const SizedBox(height: 16),
                   for (final event in events)
                     _JourneyStep(
-                      label: event['stage'] as String,
+                      label: (event['stage'] as String).tr,
                       detail: '${event['date']} · ${event['city']}',
                       color: batch['registry_id'] == null
-                          ? Colors.blueGrey
-                          : Colors.green.shade700,
+                          ? AppColors.mutedColor
+                          : AppColors.successColor,
                     ),
-                  const _JourneyStep(
-                    label: 'Patient',
-                    detail: 'Package scanned',
+                  _JourneyStep(
+                    label: 'Patient'.tr,
+                    detail: 'Package scanned'.tr,
                     color: AppColors.primaryColor,
                     isLast: true,
                   ),
                   if (batch['registry_id'] != null) ...[
                     const Divider(),
-                    const Text('Blockchain record'),
+                    Text('Blockchain record'.tr),
                     SelectableText(batch['registry_id'] as String),
                   ] else
-                    const Text('Demo route'),
+                    Text('Demo route'.tr),
                 ],
               ),
             ),

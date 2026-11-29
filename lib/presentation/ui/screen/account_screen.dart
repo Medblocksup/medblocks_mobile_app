@@ -65,20 +65,20 @@ class _AccountScreenState extends State<AccountScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF8FAFC),
+      backgroundColor: AppColors.bgColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: AppColors.whiteColor,
+        surfaceTintColor: AppColors.whiteColor,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
-        title: const Text(
-          "Edit Profile",
-          style: TextStyle(
+        title: Text(
+          "Edit Profile".tr,
+          style: const TextStyle(
             fontFamily: "mn",
             fontSize: 24,
             fontWeight: FontWeight.w700,
-            color: Color(0xff1E293B),
+            color: AppColors.textColor,
           ),
         ),
       ),
@@ -98,20 +98,20 @@ class _AccountScreenState extends State<AccountScreen> {
 
 
 
-                      const Text("Name:",style: TextStyle(fontSize: 14,fontFamily: 'mn'),),
+                      Text("Name:".tr,style: const TextStyle(fontSize: 14,fontFamily: 'mn'),),
                       TextFormField(
                         textInputAction: TextInputAction.next,
 
 
 
                         decoration:  InputDecoration(
-                          hintText: 'Name',
+                          hintText: 'Name'.tr,
                           hintStyle: const TextStyle(
                             fontFamily: 'mn',
                           ),
                           filled: true,
 
-                          fillColor: Colors.white,
+                          fillColor: AppColors.whiteColor,
 
                           contentPadding:  const EdgeInsets.symmetric(
                             vertical: 18,
@@ -120,8 +120,8 @@ class _AccountScreenState extends State<AccountScreen> {
 
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(18),
-                            borderSide: BorderSide(
-                              color: Colors.grey.shade300,
+                            borderSide: const BorderSide(
+                              color: AppColors.outlineColor,
                             ),
                           ),
 
@@ -136,7 +136,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         controller: _cusNameTEController,
                         validator: (String? value) {
                           if (value!.isEmpty) {
-                            return 'enter your first name';
+                            return 'enter your first name'.tr;
                           }
                           return null;
                         },
@@ -144,17 +144,17 @@ class _AccountScreenState extends State<AccountScreen> {
                       const SizedBox(
                         height: 10,
                       ),
-                      const Text("Address:",style: TextStyle(fontSize: 14,fontFamily: 'mn'),),
+                      Text("Address:".tr,style: const TextStyle(fontSize: 14,fontFamily: 'mn'),),
                       TextFormField(
                         textInputAction: TextInputAction.next,
                         decoration:  InputDecoration(
-                          hintText: 'Address',
+                          hintText: 'Address'.tr,
                           hintStyle: const TextStyle(
                             fontFamily: 'mn',
                           ),
                           filled: true,
 
-                          fillColor: Colors.white,
+                          fillColor: AppColors.whiteColor,
 
                           contentPadding:  const EdgeInsets.symmetric(
                             vertical: 18,
@@ -163,8 +163,8 @@ class _AccountScreenState extends State<AccountScreen> {
 
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(18),
-                            borderSide: BorderSide(
-                              color: Colors.grey.shade300,
+                            borderSide: const BorderSide(
+                              color: AppColors.outlineColor,
                             ),
                           ),
 
@@ -179,7 +179,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         controller: _cusAddTEController,
                         validator: (String? value) {
                           if (value!.isEmpty) {
-                            return 'enter your address';
+                            return 'enter your address'.tr;
                           }
                           return null;
                         },
@@ -188,17 +188,17 @@ class _AccountScreenState extends State<AccountScreen> {
                       const SizedBox(
                         height: 10,
                       ),
-                      const Text("Phone:",style: TextStyle(fontSize: 14,fontFamily: 'mn'),),
+                      Text("Phone:".tr,style: const TextStyle(fontSize: 14,fontFamily: 'mn'),),
                       TextFormField(
                         textInputAction: TextInputAction.done,
                         decoration:  InputDecoration(
-                          hintText: 'Phone',
+                          hintText: 'Phone'.tr,
                           hintStyle: const TextStyle(
                             fontFamily: 'mn',
                           ),
                           filled: true,
 
-                          fillColor: Colors.white,
+                          fillColor: AppColors.whiteColor,
 
                           contentPadding: const EdgeInsets.symmetric(
                             vertical: 18,
@@ -207,8 +207,8 @@ class _AccountScreenState extends State<AccountScreen> {
 
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(18),
-                            borderSide: BorderSide(
-                              color: Colors.grey.shade300,
+                            borderSide: const BorderSide(
+                              color: AppColors.outlineColor,
                             ),
                           ),
 
@@ -223,7 +223,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         controller: _cusPhoneTEController,
                         validator: (String? value) {
                           if (value!.isEmpty) {
-                            return 'enter your phone';
+                            return 'enter your phone'.tr;
                           }
                           return null;
                         },
@@ -232,17 +232,17 @@ class _AccountScreenState extends State<AccountScreen> {
                         height: 10,
                       ),
 
-                      const Text("Shipping auther name:",style: TextStyle(fontSize: 14,fontFamily: 'mn'),),
+                      Text("Shipping auther name:".tr,style: const TextStyle(fontSize: 14,fontFamily: 'mn'),),
                       TextFormField(
                         textInputAction: TextInputAction.done,
                         decoration:  InputDecoration(
-                          hintText: 'Shipping author name',
+                          hintText: 'Shipping author name'.tr,
                           hintStyle: const TextStyle(
                             fontFamily: 'mn',
                           ),
                           filled: true,
 
-                          fillColor: Colors.white,
+                          fillColor: AppColors.whiteColor,
 
                           contentPadding: const EdgeInsets.symmetric(
                             vertical: 18,
@@ -251,8 +251,8 @@ class _AccountScreenState extends State<AccountScreen> {
 
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(18),
-                            borderSide: BorderSide(
-                              color: Colors.grey.shade300,
+                            borderSide: const BorderSide(
+                              color: AppColors.outlineColor,
                             ),
                           ),
 
@@ -267,7 +267,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         controller: _shipNameTEController,
                         validator: (String? value) {
                           if (value!.isEmpty) {
-                            return 'enter your Shipping author name';
+                            return 'enter your Shipping author name'.tr;
                           }
                           return null;
                         },
@@ -275,17 +275,17 @@ class _AccountScreenState extends State<AccountScreen> {
                       const SizedBox(
                         height: 10,
                       ),
-                      const Text("Shipping address:",style: TextStyle(fontSize: 14,fontFamily: 'mn'),),
+                      Text("Shipping address:".tr,style: const TextStyle(fontSize: 14,fontFamily: 'mn'),),
                       TextFormField(
                         textInputAction: TextInputAction.done,
                         decoration: InputDecoration(
-                          hintText: 'Shipping Address',
+                          hintText: 'Shipping Address'.tr,
                           hintStyle: const TextStyle(
                             fontFamily: 'mn',
                           ),
                           filled: true,
 
-                          fillColor: Colors.white,
+                          fillColor: AppColors.whiteColor,
 
                           contentPadding: const EdgeInsets.symmetric(
                             vertical: 18,
@@ -294,8 +294,8 @@ class _AccountScreenState extends State<AccountScreen> {
 
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(18),
-                            borderSide: BorderSide(
-                              color: Colors.grey.shade300,
+                            borderSide: const BorderSide(
+                              color: AppColors.outlineColor,
                             ),
                           ),
 
@@ -310,7 +310,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         controller: _shipAddTEController,
                         validator: (String? value) {
                           if (value!.isEmpty) {
-                            return 'enter your shipping address';
+                            return 'enter your shipping address'.tr;
                           }
                           return null;
                         },
@@ -318,20 +318,20 @@ class _AccountScreenState extends State<AccountScreen> {
                       const SizedBox(
                         height: 10,
                       ),
-                      const Text("City and state:",style: TextStyle(fontSize: 14,fontFamily: 'mn'),),
+                      Text("City and state:".tr,style: const TextStyle(fontSize: 14,fontFamily: 'mn'),),
                       Row(
                         children: [
                           Expanded(
                             child: TextFormField(
                               textInputAction: TextInputAction.done,
                               decoration:  InputDecoration(
-                                hintText: 'City',
+                                hintText: 'City'.tr,
                                 hintStyle: const TextStyle(
                                   fontFamily: 'mn',
                                 ),
                                 filled: true,
 
-                                fillColor: Colors.white,
+                                fillColor: AppColors.whiteColor,
 
                                 contentPadding: const EdgeInsets.symmetric(
                                   vertical: 18,
@@ -340,8 +340,8 @@ class _AccountScreenState extends State<AccountScreen> {
 
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(18),
-                                  borderSide: BorderSide(
-                                    color: Colors.grey.shade300,
+                                  borderSide: const BorderSide(
+                                    color: AppColors.outlineColor,
                                   ),
                                 ),
 
@@ -356,7 +356,7 @@ class _AccountScreenState extends State<AccountScreen> {
                               controller: _shipCityTEController,
                               validator: (String? value) {
                                 if (value!.isEmpty) {
-                                  return 'enter your ship city';
+                                  return 'enter your ship city'.tr;
                                 }
                                 return null;
                               },
@@ -369,13 +369,13 @@ class _AccountScreenState extends State<AccountScreen> {
                             child: TextFormField(
                               textInputAction: TextInputAction.done,
                               decoration:  InputDecoration(
-                                hintText: 'State',
+                                hintText: 'State'.tr,
                                 hintStyle: const TextStyle(
                                   fontFamily: 'mn',
                                 ),
                                 filled: true,
 
-                                fillColor: Colors.white,
+                                fillColor: AppColors.whiteColor,
 
                                 contentPadding: const EdgeInsets.symmetric(
                                   vertical: 18,
@@ -384,8 +384,8 @@ class _AccountScreenState extends State<AccountScreen> {
 
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(18),
-                                  borderSide: BorderSide(
-                                    color: Colors.grey.shade300,
+                                  borderSide: const BorderSide(
+                                    color: AppColors.outlineColor,
                                   ),
                                 ),
 
@@ -400,7 +400,7 @@ class _AccountScreenState extends State<AccountScreen> {
                               controller: _shipStateTEController,
                               validator: (String? value) {
                                 if (value!.isEmpty) {
-                                  return 'enter your ship state';
+                                  return 'enter your ship state'.tr;
                                 }
                                 return null;
                               },
@@ -412,17 +412,17 @@ class _AccountScreenState extends State<AccountScreen> {
                       const SizedBox(
                         height: 10,
                       ),
-                      const Text("Shipping phone:",style: TextStyle(fontSize: 14,fontFamily: 'mn'),),
+                      Text("Shipping phone:".tr,style: const TextStyle(fontSize: 14,fontFamily: 'mn'),),
                       TextFormField(
                         textInputAction: TextInputAction.done,
                         decoration:  InputDecoration(
-                          hintText: 'Phone',
+                          hintText: 'Phone'.tr,
                           hintStyle: const TextStyle(
                             fontFamily: 'mn',
                           ),
                           filled: true,
 
-                          fillColor: Colors.white,
+                          fillColor: AppColors.whiteColor,
 
                           contentPadding: const EdgeInsets.symmetric(
                             vertical: 18,
@@ -431,8 +431,8 @@ class _AccountScreenState extends State<AccountScreen> {
 
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(18),
-                            borderSide: BorderSide(
-                              color: Colors.grey.shade300,
+                            borderSide: const BorderSide(
+                              color: AppColors.outlineColor,
                             ),
                           ),
 
@@ -447,7 +447,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         controller: _shipPhoneTEController,
                         validator: (String? value) {
                           if (value!.isEmpty) {
-                            return 'enter your ship phone';
+                            return 'enter your ship phone'.tr;
                           }
                           return null;
                         },
@@ -482,24 +482,24 @@ class _AccountScreenState extends State<AccountScreen> {
 
                             child: controller.inProgress
                                 ? const CenterCircularProgressIndicator()
-                                : const Row(
+                                : Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
 
-                                Icon(
+                                const Icon(
                                   Icons.save_outlined,
-                                  color: Colors.white,
+                                  color: AppColors.whiteColor,
                                 ),
 
-                                SizedBox(width: 10),
+                                const SizedBox(width: 10),
 
                                 Text(
-                                  "Save Changes",
-                                  style: TextStyle(
+                                  "Save Changes".tr,
+                                  style: const TextStyle(
                                     fontFamily: "mn",
                                     fontSize: 17,
                                     fontWeight: FontWeight.w700,
-                                    color: Colors.white,
+                                    color: AppColors.whiteColor,
                                   ),
                                 ),
 

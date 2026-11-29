@@ -1,7 +1,6 @@
 import 'package:medical_app/presentation/state_holders/auth_controller.dart';
 import 'package:medical_app/presentation/ui/screen/main_bottom_nav_screen.dart';
 import 'package:medical_app/presentation/ui/utility/app_colors.dart';
-import 'package:medical_app/presentation/ui/widgets/app_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -33,7 +32,13 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           children: [
             Spacer(),
-            AppLogo(),
+            Image(
+              image: AssetImage('assets/images/splash_logo.png'),
+              width: 160,
+              height: 150,
+              fit: BoxFit.contain,
+              excludeFromSemantics: true,
+            ),
             Text(
               'MEDBLOCKS',
               style: TextStyle(

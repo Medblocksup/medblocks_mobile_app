@@ -68,7 +68,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: medicineAppBar('Complete Profile'),
+      appBar: medicineAppBar('Complete Profile'.tr),
       body: SafeArea(
         child: GetBuilder<CompleteProfileController>(builder: (controller) {
           return Form(
@@ -78,7 +78,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Your information', style: Theme.of(context).textTheme.titleMedium),
+                  Text('Your information'.tr, style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 12),
                   ..._fields(_contact, 'contact', controller.inProgress),
                   CheckboxListTile(
@@ -87,21 +87,21 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     onChanged: controller.inProgress
                         ? null
                         : (value) => setState(() => _useContactAddress = value ?? true),
-                    title: const Text('Use the same address for shipping'),
+                    title: Text('Use the same address for shipping'.tr),
                   ),
                   if (!_useContactAddress) ...[
-                    Text('Shipping information', style: Theme.of(context).textTheme.titleMedium),
+                    Text('Shipping information'.tr, style: Theme.of(context).textTheme.titleMedium),
                     const SizedBox(height: 12),
                     ..._fields(_shipping, 'shipping', controller.inProgress),
                   ],
                   if (_showValidation)
-                    const Text('Fill in the highlighted fields to continue.', style: TextStyle(color: Colors.red)),
+                    Text('Fill in the highlighted fields to continue.'.tr, style: const TextStyle(color: Colors.red)),
                   if (controller.error case final error?)
-                    Text(error, style: const TextStyle(color: Colors.red)),
+                    Text(error.tr, style: const TextStyle(color: Colors.red)),
                   const SizedBox(height: 12),
                   FilledButton(
                     onPressed: controller.inProgress ? null : () => _submit(controller),
-                    child: Text(controller.inProgress ? 'Saving…' : 'Complete'),
+                    child: Text(controller.inProgress ? 'Saving…'.tr : 'Complete'.tr),
                   ),
                 ],
               ),
@@ -130,8 +130,10 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
           textInputAction: TextInputAction.next,
           maxLength: length,
           autovalidateMode: AutovalidateMode.onUserInteraction,
-          decoration: InputDecoration(labelText: label, counterText: ''),
-          validator: (value) => value == null || value.trim().isEmpty ? '$label is required.' : null,
+          decoration: InputDecoration(labelText: label.tr, counterText: ''),
+          validator: (value) => value == null || value.trim().isEmpty
+              ? '@field is required.'.trParams({'field': label.tr})
+              : null,
         ),
       );
     }

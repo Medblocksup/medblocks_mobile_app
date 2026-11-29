@@ -36,9 +36,9 @@ Row reviewAndRatingRow(double rating, int productId,BuildContext context) {
                 productId: productId,
               ));
         },
-        child: const Text(
-          'Reviews',
-          style: TextStyle(
+        child: Text(
+          'Reviews'.tr,
+          style: const TextStyle(
             fontSize: 18,
             color: AppColors.primaryColor,
             fontWeight: FontWeight.bold,

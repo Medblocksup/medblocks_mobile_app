@@ -1,3 +1,4 @@
+import 'package:medical_app/presentation/state_holders/bottom_nav_controller.dart';
 import 'package:medical_app/presentation/state_holders/send_otp_controller.dart';
 import 'package:medical_app/presentation/ui/widgets/app_logo.dart';
 import 'package:medical_app/presentation/ui/widgets/circular_progress_indicator.dart';
@@ -5,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../utility/app_colors.dart';
+import '../main_bottom_nav_screen.dart';
 import 'verify_otp_screen.dart';
 
 class VerifyEmailScreen extends StatefulWidget {
@@ -19,9 +21,15 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
+  void dispose() {
+    _emailController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF8FAFC),
+      backgroundColor: AppColors.bgColor,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -38,11 +46,11 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                     width: 120,
                     height: 120,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: AppColors.whiteColor,
                       borderRadius: BorderRadius.circular(30),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: .05),
+                          color: AppColors.textColor.withValues(alpha: .05),
                           blurRadius: 20,
                           offset: const Offset(0, 8),
                         ),
@@ -59,32 +67,32 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
 
                 const SizedBox(height: 40),
 
-                const Text(
-                  "Welcome Back 👋",
-                  style: TextStyle(
+                Text(
+                  "Welcome Back 👋".tr,
+                  style: const TextStyle(
                     fontSize: 30,
                     fontWeight: FontWeight.w700,
                     fontFamily: "mn",
-                    color: Color(0xff1E293B),
+                    color: AppColors.textColor,
                   ),
                 ),
 
                 const SizedBox(height: 8),
 
                 Text(
-                  "Sign in with your email to continue.",
-                  style: TextStyle(
+                  "Sign in with your email to continue.".tr,
+                  style: const TextStyle(
                     fontSize: 15,
-                    color: Colors.grey.shade600,
+                    color: AppColors.mutedColor,
                     fontFamily: "mn",
                   ),
                 ),
 
                 const SizedBox(height: 32),
 
-                const Text(
-                  "Email Address",
-                  style: TextStyle(
+                Text(
+                  "Email Address".tr,
+                  style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                     fontFamily: "mn",
@@ -101,7 +109,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                     fontSize: 15,
                   ),
                   decoration: InputDecoration(
-                    hintText: "Enter your email",
+                    hintText: "Enter your email".tr,
                     hintStyle: const TextStyle(
                       fontFamily: 'mn',
                     ),
@@ -110,14 +118,14 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       color: AppColors.primaryColor,
                     ),
                     filled: true,
-                    fillColor: Colors.white,
+                    fillColor: AppColors.whiteColor,
                     contentPadding: const EdgeInsets.symmetric(
                       vertical: 18,
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(18),
-                      borderSide: BorderSide(
-                        color: Colors.grey.shade300,
+                      borderSide: const BorderSide(
+                        color: AppColors.outlineColor,
                       ),
                     ),
                     focusedBorder: OutlineInputBorder(
@@ -134,11 +142,11 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                     );
 
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your email';
+                      return 'Please enter your email'.tr;
                     }
 
                     if (!emailRegex.hasMatch(value.trim())) {
-                      return 'Please enter a valid email';
+                      return 'Please enter a valid email'.tr;
                     }
 
                     return null;
@@ -149,67 +157,86 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
 
                 GetBuilder<SendOtpController>(
                   builder: (controller) {
-                    return SizedBox(
-                      width: double.infinity,
-                      height: 56,
-                      child: controller.inProgress
-                          ? const CenterCircularProgressIndicator()
-                          : ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primaryColor,
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(18),
-                          ),
-                        ),
-                        onPressed: () async {
-                          if (_formKey.currentState!.validate()) {
-                            bool result = await controller.sendOtp(
-                              _emailController.text.trim(),
-                            );
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SizedBox(
+                          height: 56,
+                          child: controller.inProgress
+                              ? const CenterCircularProgressIndicator()
+                              : ElevatedButton(
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: AppColors.primaryColor,
+                                    elevation: 0,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(18),
+                                    ),
+                                  ),
+                                  onPressed: () async {
+                                    if (!_formKey.currentState!.validate()) return;
 
-                            if (result) {
-                              Get.to(
-                                    () => VerifyOTPScreen(
-                                  email: _emailController.text.trim(),
+                                    final email = _emailController.text.trim();
+                                    final result = await controller.sendOtp(email);
+                                    if (!mounted) return;
+
+                                    if (result) {
+                                      Get.to(() => VerifyOTPScreen(email: email));
+                                    } else {
+                                      Get.snackbar(
+                                        'Failed'.tr,
+                                        controller.message.tr,
+                                        backgroundColor: AppColors.primaryDarkColor,
+                                        colorText: AppColors.whiteColor,
+                                      );
+                                    }
+                                  },
+                                  child: Text(
+                                    'Continue'.tr,
+                                    style: const TextStyle(
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w700,
+                                      fontFamily: 'mn',
+                                      color: AppColors.whiteColor,
+                                    ),
+                                  ),
                                 ),
-                              );
-                            } else {
-                              Get.snackbar(
-                                'Failed',
-                                controller.message,
-                                backgroundColor: Colors.red,
-                                colorText: Colors.white,
-                              );
-                            }
-                          }
-                        },
-                        child: const Text(
-                          "Continue",
-                          style: TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                            fontFamily: "mn",
-                            color: Colors.white,
+                        ),
+                        const SizedBox(height: 24),
+                        Text(
+                          "We'll send a verification code to your email.".tr,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: AppColors.mutedColor,
+                            fontFamily: 'mn',
+                            fontSize: 13,
                           ),
                         ),
-                      ),
+                        const SizedBox(height: 18),
+                        OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppColors.primaryDarkColor,
+                            minimumSize: const Size(0, 52),
+                            side: const BorderSide(color: AppColors.primaryDarkColor),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(18),
+                            ),
+                            textStyle: const TextStyle(
+                              fontFamily: 'mn',
+                              fontWeight: FontWeight.w600,
+                              fontSize: 15,
+                            ),
+                          ),
+                          onPressed: controller.inProgress
+                              ? null
+                              : () {
+                                  Get.find<BottomNavController>().changeIndex(0);
+                                  Get.offAll(() => const MainBottomNavScreen());
+                                },
+                          child: Text('Continue as guest'.tr),
+                        ),
+                      ],
                     );
                   },
-                ),
-
-                const SizedBox(height: 24),
-
-                Center(
-                  child: Text(
-                    "We'll send a verification code to your email.",
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.grey.shade600,
-                      fontFamily: 'mn',
-                      fontSize: 13,
-                    ),
-                  ),
                 ),
 
                 const SizedBox(height: 30),

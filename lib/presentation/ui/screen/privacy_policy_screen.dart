@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../widgets/app_theme_data.dart';
@@ -65,7 +66,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
     await Clipboard.setData(ClipboardData(text: _policy.toString()));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Privacy policy link copied.')),
+      SnackBar(content: Text('Privacy policy link copied.'.tr)),
     );
   }
 
@@ -73,9 +74,9 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
   Widget build(BuildContext context) {
     final controller = _controller;
     return Scaffold(
-      appBar: medicineAppBar('Privacy Policy', actions: [
+      appBar: medicineAppBar('Privacy Policy'.tr, actions: [
         IconButton(
-          tooltip: 'Copy link',
+          tooltip: 'Copy link'.tr,
           onPressed: _copyLink,
           icon: const Icon(Icons.copy_outlined),
         ),
@@ -88,12 +89,12 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text(
-                        'Could not open the privacy policy. Copy the link to open it in your browser.',
+                      Text(
+                        'Could not open the privacy policy. Copy the link to open it in your browser.'.tr,
                         textAlign: TextAlign.center,
                       ),
                       if (_failed)
-                        TextButton(onPressed: _load, child: const Text('Try again')),
+                        TextButton(onPressed: _load, child: Text('Try again'.tr)),
                     ],
                   ),
                 ),

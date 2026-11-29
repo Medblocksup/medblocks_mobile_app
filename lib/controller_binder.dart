@@ -7,7 +7,6 @@ import 'package:medical_app/presentation/state_holders/complete_profile_controll
 import 'package:medical_app/presentation/state_holders/create_invoice_controller.dart';
 import 'package:medical_app/presentation/state_holders/home_banner_controller.dart';
 import 'package:medical_app/presentation/state_holders/new_product_controller.dart';
-import 'package:medical_app/presentation/state_holders/popular_product_controller.dart';
 import 'package:medical_app/presentation/state_holders/product_controller.dart';
 import 'package:medical_app/presentation/state_holders/product_details_controller.dart';
 import 'package:medical_app/presentation/state_holders/read_profile_data_controller.dart';
@@ -34,7 +33,6 @@ class ControllerBinder extends Bindings {
     Get.put(CompleteProfileController());
     Get.put(HomeBannerController());
     Get.put(CategoryListController());
-    Get.put(PopularProductController());
     Get.put(NewProductController());
     Get.put(SpecialProductController());
     Get.put(ProductController());

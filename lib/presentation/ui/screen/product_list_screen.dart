@@ -4,6 +4,7 @@ import 'package:medical_app/presentation/ui/widgets/product_card.dart';
 import 'package:medical_app/presentation/ui/widgets/shimmer_effect/shimmer_product_list_grid_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:medical_app/presentation/ui/utility/app_colors.dart';
 
 class ProductListScreen extends StatefulWidget {
   final String? category;
@@ -48,11 +49,11 @@ class _ProductListScreenState extends State<ProductListScreen> {
       appBar: AppBar(
         centerTitle: true,
         title: Text(
-          widget.category ?? 'Products',
+          widget.category ?? 'Products'.tr,
           style: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w600,
-            color: Color(0xff1E293B),
+            color: AppColors.textColor,
             height: 1.35,
             fontFamily: "mn",
           ),
@@ -74,8 +75,8 @@ class _ProductListScreenState extends State<ProductListScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(error ?? 'No products available.'),
-                  if (error != null) TextButton(onPressed: _load, child: const Text('Try again')),
+                  Text((error ?? 'No products available.').tr),
+                  if (error != null) TextButton(onPressed: _load, child: Text('Try again'.tr)),
                 ],
               ),
             );

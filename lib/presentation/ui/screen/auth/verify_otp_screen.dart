@@ -35,7 +35,7 @@ class _VerifyOTPScreenState extends State<VerifyOTPScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF8FAFC),
+      backgroundColor: AppColors.bgColor,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -54,11 +54,11 @@ class _VerifyOTPScreenState extends State<VerifyOTPScreen> {
                         width: 120,
                         height: 120,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: AppColors.whiteColor,
                           borderRadius: BorderRadius.circular(30),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withValues(alpha: .05),
+                              color: AppColors.textColor.withValues(alpha: .05),
                               blurRadius: 20,
                               offset: const Offset(0, 8),
                             ),
@@ -75,30 +75,30 @@ class _VerifyOTPScreenState extends State<VerifyOTPScreen> {
 
                     const SizedBox(height: 40),
 
-                    const Text(
-                      "Verify OTP",
-                      style: TextStyle(
+                    Text(
+                      "Verify OTP".tr,
+                      style: const TextStyle(
                         fontSize: 30,
                         fontWeight: FontWeight.w700,
                         fontFamily: "mn",
-                        color: Color(0xff1E293B),
+                        color: AppColors.textColor,
                       ),
                     ),
 
                     const SizedBox(height: 8),
 
                     if (Get.find<SendOtpController>().localDelivery)
-                      const Text('Local demo code: see medblocks-demo-mail.log on the computer.')
+                      Text('Local demo code: see medblocks-demo-mail.log on the computer.'.tr)
                     else RichText(
                       text: TextSpan(
                         style: const TextStyle(
                           fontFamily: 'mn',
                           fontSize: 15,
-                          color: Colors.grey,
+                          color: AppColors.mutedColor,
                         ),
                         children: [
-                          const TextSpan(
-                            text: "We've sent a verification code to\n",
+                          TextSpan(
+                            text: "We've sent a verification code to\n".tr,
                           ),
                           TextSpan(
                             text: widget.email,
@@ -133,12 +133,12 @@ class _VerifyOTPScreenState extends State<VerifyOTPScreen> {
                         borderRadius: BorderRadius.circular(16),
                         fieldHeight: 58,
                         fieldWidth: 50,
-                        activeFillColor: Colors.white,
-                        selectedFillColor: Colors.white,
-                        inactiveFillColor: Colors.white,
+                        activeFillColor: AppColors.whiteColor,
+                        selectedFillColor: AppColors.whiteColor,
+                        inactiveFillColor: AppColors.whiteColor,
                         activeColor: AppColors.primaryColor,
                         selectedColor: AppColors.primaryColor,
-                        inactiveColor: Colors.grey.shade300,
+                        inactiveColor: AppColors.outlineColor,
                       ),
                     ),
 
@@ -178,22 +178,22 @@ class _VerifyOTPScreenState extends State<VerifyOTPScreen> {
                                 } else {
                                   Get.showSnackbar(
                                     GetSnackBar(
-                                      title: 'OTP Verification Failed',
-                                      message: verifyController.msg,
-                                      backgroundColor: Colors.red,
+                                      title: 'OTP Verification Failed'.tr,
+                                      message: verifyController.msg.tr,
+                                      backgroundColor: AppColors.primaryDarkColor,
                                       // colorText: Colors.white,
                                     ),
                                   );
                                 }
                               }
                             },
-                            child: const Text(
-                              "Verify OTP",
-                              style: TextStyle(
+                            child: Text(
+                              "Verify OTP".tr,
+                              style: const TextStyle(
                                 fontFamily: "mn",
                                 fontSize: 17,
                                 fontWeight: FontWeight.w700,
-                                color: Colors.white,
+                                color: AppColors.whiteColor,
                               ),
                             ),
                           ),
@@ -209,11 +209,11 @@ class _VerifyOTPScreenState extends State<VerifyOTPScreen> {
                           style: const TextStyle(
                             fontFamily: 'mn',
                             fontSize: 14,
-                            color: Colors.grey,
+                            color: AppColors.mutedColor,
                           ),
                           children: [
-                            const TextSpan(
-                              text: "Code expires in ",
+                            TextSpan(
+                              text: "Code expires in ".tr,
                             ),
                             TextSpan(
                               text: "${timerController.currentSeconds}s",
@@ -242,28 +242,28 @@ class _VerifyOTPScreenState extends State<VerifyOTPScreen> {
                               otpTEController.clear();
                               timerController.start();
                               Get.snackbar(
-                                "OTP Resent",
+                                "OTP Resent".tr,
                                 Get.find<SendOtpController>().localDelivery
-                                    ? "See medblocks-demo-mail.log on the computer."
-                                    : "A new verification code has been sent.",
+                                    ? "See medblocks-demo-mail.log on the computer.".tr
+                                    : "A new verification code has been sent.".tr,
                                 snackPosition: SnackPosition.BOTTOM,
                               );
                             } else {
                               Get.snackbar(
-                                "Failed",
-                                Get.find<SendOtpController>().message,
-                                backgroundColor: Colors.red,
-                                colorText: Colors.white,
+                                "Failed".tr,
+                                Get.find<SendOtpController>().message.tr,
+                                backgroundColor: AppColors.primaryDarkColor,
+                                colorText: AppColors.whiteColor,
                               );
                             }
                           }
                         },
                         child: Text(
-                          "Resend Code",
+                          "Resend Code".tr,
                           style: TextStyle(
                             color: timerController.timeOver
                                 ? AppColors.primaryColor
-                                : Colors.grey,
+                                : AppColors.mutedColor,
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
                             fontFamily: 'mn',

@@ -23,7 +23,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(centerTitle: true, title: const Text('Categories')),
+      appBar: AppBar(centerTitle: true, title: Text('Categories'.tr)),
       body: GetBuilder<CategoryListController>(builder: (controller) {
         final categories = controller.categoryListModel.categoryList ?? [];
         if (categories.isEmpty && controller.inProgress) {
@@ -40,11 +40,11 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: const EdgeInsets.all(24),
                   children: [
-                    Text(error ?? 'No categories available.', textAlign: TextAlign.center),
+                    Text((error ?? 'No categories available.').tr, textAlign: TextAlign.center),
                     if (error != null)
                       TextButton(
                         onPressed: controller.getCategoryList,
-                        child: const Text('Try again'),
+                        child: Text('Try again'.tr),
                       ),
                   ],
                 )

@@ -54,7 +54,7 @@ class ProductCard extends StatelessWidget {
                         top: 4,
                         right: 4,
                         child: IconButton(
-                          tooltip: isSaved ? 'Remove from saved' : 'Save product',
+                          tooltip: (isSaved ? 'Remove from saved' : 'Save product').tr,
                           style: IconButton.styleFrom(backgroundColor: Colors.white),
                           onPressed: () async {
                             final controller = Get.find<WishlistController>();
@@ -81,7 +81,7 @@ class ProductCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      productModel.stock == 1 ? 'In stock' : 'Out of stock',
+                      (productModel.stock == 1 ? 'In stock' : 'Out of stock').tr,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
@@ -104,7 +104,7 @@ class ProductCard extends StatelessWidget {
                           ),
                         ),
                         IconButton(
-                          tooltip: 'E-pharmacy',
+                          tooltip: 'E-pharmacy'.tr,
                           visualDensity: VisualDensity.compact,
                           constraints: const BoxConstraints.tightFor(width: 32, height: 36),
                           padding: EdgeInsets.zero,

@@ -107,10 +107,11 @@ class _DoctorListScreenState extends State<DoctorListScreen> {
     }).toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xffF6F8FB),
+      backgroundColor: AppColors.bgColor,
       appBar:  AppBar(
-      backgroundColor: Colors.white,
-      surfaceTintColor: Colors.white,
+      backgroundColor: AppColors.primaryColor,
+      surfaceTintColor: Colors.transparent,
+      foregroundColor: AppColors.whiteColor,
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
@@ -119,7 +120,7 @@ class _DoctorListScreenState extends State<DoctorListScreen> {
         style: TextStyle(
           fontSize: 24,
           fontWeight: FontWeight.w700,
-          color: Color(0xff1E293B),
+          color: AppColors.whiteColor,
           fontFamily: "mn",
         ),
       ),
@@ -141,8 +142,8 @@ class _DoctorListScreenState extends State<DoctorListScreen> {
         ),
         decoration: InputDecoration(
           hintText: "Search doctor, specialty...",
-          hintStyle: TextStyle(
-            color: Colors.grey.shade500,
+          hintStyle: const TextStyle(
+            color: AppColors.mutedColor,
             fontFamily: 'mn',
           ),
           prefixIcon: const Icon(
@@ -150,7 +151,7 @@ class _DoctorListScreenState extends State<DoctorListScreen> {
             color: AppColors.primaryColor,
           ),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: AppColors.whiteColor,
           contentPadding: const EdgeInsets.symmetric(vertical: 18),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(18),
@@ -158,8 +159,8 @@ class _DoctorListScreenState extends State<DoctorListScreen> {
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(18),
-            borderSide: BorderSide(
-              color: Colors.grey.shade200,
+            borderSide: const BorderSide(
+              color: AppColors.outlineColor,
             ),
           ),
           focusedBorder: OutlineInputBorder(
@@ -193,11 +194,11 @@ class _DoctorListScreenState extends State<DoctorListScreen> {
                     margin: const EdgeInsets.only(bottom: 10),
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: AppColors.whiteColor,
                       borderRadius: BorderRadius.circular(22),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: .04),
+                          color: AppColors.textColor.withValues(alpha: .04),
                           blurRadius: 16,
                           offset: const Offset(0, 6),
                         ),
@@ -210,7 +211,7 @@ class _DoctorListScreenState extends State<DoctorListScreen> {
                           tag: doctor,
                           child: CircleAvatar(
                             radius: 36,
-                            backgroundColor: Colors.grey.shade100,
+                            backgroundColor: AppColors.softColor,
                             backgroundImage: NetworkImage(doctor.image),
                           ),
                         ),
@@ -227,7 +228,7 @@ class _DoctorListScreenState extends State<DoctorListScreen> {
                                 style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xff1E293B),
+                                  color: AppColors.textColor,
                                   fontFamily: 'mn',
                                 ),
                               ),
@@ -236,9 +237,9 @@ class _DoctorListScreenState extends State<DoctorListScreen> {
 
                               Text(
                                 doctor.specialty,
-                                style: TextStyle(
+                                style: const TextStyle(
                                   fontSize: 14,
-                                  color: Colors.grey.shade600,
+                                  color: AppColors.mutedColor,
                                   fontFamily: 'mn',
                                 ),
                               ),
@@ -266,10 +267,10 @@ class _DoctorListScreenState extends State<DoctorListScreen> {
 
                                   const SizedBox(width: 18),
 
-                                  Icon(
+                                  const Icon(
                                     Icons.workspace_premium_rounded,
                                     size: 18,
-                                    color: Colors.blueGrey.shade400,
+                                    color: AppColors.navMutedColor,
                                   ),
 
                                   const SizedBox(width: 5),

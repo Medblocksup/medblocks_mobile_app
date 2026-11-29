@@ -27,7 +27,7 @@ class _ProductSearchScreenState extends State<ProductSearchScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: medicineAppBar('Search medicines'),
+      appBar: medicineAppBar('Search medicines'.tr),
       body: Column(
         children: [
           Padding(
@@ -40,9 +40,9 @@ class _ProductSearchScreenState extends State<ProductSearchScreen> {
                 final term = query.trim();
                 setState(() => _results = term.isEmpty ? null : _search(term));
               },
-              decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.search),
-                labelText: 'Medicine name',
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
+                labelText: 'Medicine name'.tr,
                 counterText: '',
               ),
             ),
@@ -55,9 +55,9 @@ class _ProductSearchScreenState extends State<ProductSearchScreen> {
                 if (snapshot.connectionState != ConnectionState.done) {
                   return const Center(child: CircularProgressIndicator());
                 }
-                if (snapshot.hasError) return const Center(child: Text('Search unavailable.'));
+                if (snapshot.hasError) return Center(child: Text('Search unavailable.'.tr));
                 final products = snapshot.data ?? [];
-                if (products.isEmpty) return const Center(child: Text('No medicines found.'));
+                if (products.isEmpty) return Center(child: Text('No medicines found.'.tr));
                 return ListView.builder(
                   itemCount: products.length,
                   itemBuilder: (_, index) {

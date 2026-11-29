@@ -1,84 +1,129 @@
-import 'package:medical_app/presentation/ui/utility/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:medical_app/presentation/ui/utility/app_colors.dart';
 
 class AppThemeData {
-  static ThemeData lightTheme = ThemeData(
-    scaffoldBackgroundColor: AppColors.whiteColor,
-    primarySwatch: MaterialColor(
-      AppColors.primaryColorValue,
-      AppColors.colorSwatch,
+  static final lightTheme = ThemeData(
+    fontFamily: 'mn',
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: AppColors.primaryColor,
+      primary: AppColors.primaryDarkColor,
+      onPrimary: AppColors.whiteColor,
+      primaryContainer: AppColors.softColor,
+      onPrimaryContainer: AppColors.primaryDarkColor,
+      secondary: AppColors.primaryColor,
+      onSecondary: AppColors.whiteColor,
+      secondaryContainer: AppColors.softColor,
+      onSecondaryContainer: AppColors.textColor,
+      tertiary: AppColors.successDarkColor,
+      onTertiary: AppColors.whiteColor,
+      tertiaryContainer: AppColors.successSurfaceColor,
+      onTertiaryContainer: AppColors.successDarkColor,
+      error: AppColors.primaryDarkColor,
+      surface: AppColors.whiteColor,
+      onSurface: AppColors.textColor,
+      onSurfaceVariant: AppColors.mutedColor,
+      surfaceContainerLowest: AppColors.whiteColor,
+      surfaceContainerLow: AppColors.bgColor,
+      surfaceContainer: AppColors.bgColor,
+      surfaceContainerHigh: AppColors.bgColor,
+      surfaceContainerHighest: AppColors.outlineColor,
+      surfaceTint: Colors.transparent,
+      outline: AppColors.navMutedColor,
+      outlineVariant: AppColors.outlineColor,
+      shadow: AppColors.shadowColor,
     ),
+    scaffoldBackgroundColor: AppColors.bgColor,
     progressIndicatorTheme: const ProgressIndicatorThemeData(
       color: AppColors.primaryColor,
     ),
-    inputDecorationTheme: InputDecorationTheme(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      border: const OutlineInputBorder(
-        borderSide: BorderSide(
-          color: AppColors.primaryColor,
-        ),
+    inputDecorationTheme: const InputDecorationTheme(
+      filled: true,
+      fillColor: AppColors.whiteColor,
+      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      border: OutlineInputBorder(
+        borderSide: BorderSide(color: AppColors.outlineColor),
       ),
-
-      hintStyle: TextStyle(color: Colors.grey.shade400,fontFamily: 'mn'),
-      focusedBorder: const OutlineInputBorder(
-        borderSide: BorderSide(
-          color: AppColors.primaryColor,
-        ),
+      hintStyle: TextStyle(color: AppColors.mutedColor, fontFamily: 'mn'),
+      focusedBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: AppColors.primaryDarkColor),
       ),
-      enabledBorder: const OutlineInputBorder(
-        borderSide: BorderSide(
-          color: AppColors.primaryColor,
-        ),
+      enabledBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: AppColors.outlineColor),
       ),
-      errorBorder: const OutlineInputBorder(
-        borderSide: BorderSide(
-          color: Colors.red,
-        ),
+      errorBorder: OutlineInputBorder(
+        borderSide: BorderSide(color: AppColors.primaryDarkColor),
       ),
     ),
-    textTheme: TextTheme(
-      titleLarge: const TextStyle(
-          fontSize: 32, fontWeight: FontWeight.bold, fontFamily: 'Poppins'),
+    textTheme: const TextTheme(
+      titleLarge: TextStyle(
+        fontSize: 32,
+        fontWeight: FontWeight.bold,
+        fontFamily: 'Poppins',
+      ),
       bodySmall: TextStyle(
         fontSize: 12,
         fontWeight: FontWeight.w400,
-        color: Colors.grey.shade600,
+        color: AppColors.mutedColor,
         fontFamily: 'Poppins',
       ),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
-          backgroundColor: AppColors.primaryColor,
-          textStyle: const TextStyle(
-            fontSize: 14,
-            letterSpacing: 0.5,
-          ),
-          foregroundColor: Colors.white),
+        backgroundColor: AppColors.primaryDarkColor,
+        foregroundColor: AppColors.whiteColor,
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        textStyle: const TextStyle(fontSize: 14, letterSpacing: 0.5),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: AppColors.primaryDarkColor,
+        foregroundColor: AppColors.whiteColor,
+      ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(foregroundColor: AppColors.primaryColor),
+      style: TextButton.styleFrom(foregroundColor: AppColors.primaryDarkColor),
     ),
     appBarTheme: const AppBarTheme(
-      titleTextStyle: TextStyle(fontSize: 18, color: Colors.black),
+      titleTextStyle: TextStyle(fontSize: 18, color: AppColors.textColor),
       backgroundColor: AppColors.whiteColor,
-
+      foregroundColor: AppColors.textColor,
+      surfaceTintColor: Colors.transparent,
+    ),
+    cardTheme: const CardThemeData(
+      color: AppColors.whiteColor,
+      surfaceTintColor: Colors.transparent,
+    ),
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: AppColors.whiteColor,
+      modalBackgroundColor: AppColors.whiteColor,
+      surfaceTintColor: Colors.transparent,
     ),
     bottomNavigationBarTheme: const BottomNavigationBarThemeData(
       backgroundColor: AppColors.whiteColor,
       type: BottomNavigationBarType.fixed,
-      elevation: 0
-    )
+      selectedItemColor: AppColors.primaryColor,
+      unselectedItemColor: AppColors.navMutedColor,
+      elevation: 0,
+    ),
   );
 }
 
-AppBar medicineAppBar(String title, {List<Widget>? actions}) => AppBar(
+AppBar medicineAppBar(
+  String title, {
+  Widget? leading,
+  List<Widget>? actions,
+}) =>
+    AppBar(
+      leading: leading,
       actions: actions,
       title: Text(title),
-      titleTextStyle: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w600),
+      titleTextStyle: const TextStyle(
+        color: AppColors.whiteColor,
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+      ),
       backgroundColor: AppColors.primaryColor,
-      foregroundColor: Colors.white,
+      foregroundColor: AppColors.whiteColor,
     );

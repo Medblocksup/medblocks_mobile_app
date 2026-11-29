@@ -4,6 +4,7 @@ import 'package:medical_app/presentation/ui/screen/product_list_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:medical_app/presentation/ui/utility/app_colors.dart';
 
 class CategoryItem extends StatelessWidget {
   final Category category;
@@ -29,14 +30,14 @@ class CategoryItem extends StatelessWidget {
         width: 105,
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.whiteColor,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: Colors.grey.shade200,
+            color: AppColors.outlineColor,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: .04),
+              color: AppColors.textColor.withValues(alpha: .04),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -71,7 +72,7 @@ class CategoryItem extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Color(0xff1E293B),
+                color: AppColors.textColor,
                 height: 1.3,
                 fontFamily: 'mn',
               ),

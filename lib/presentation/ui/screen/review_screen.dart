@@ -26,7 +26,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Reviews'),
+        title: Text('Reviews'.tr),
         centerTitle: true,
       ),
       floatingActionButton: FloatingActionButton(
@@ -43,10 +43,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
             return const ShimmerListView();
           }
           return controller.reviewListModel.data!.isEmpty
-              ? const Center(
+              ? Center(
                   child: Text(
-                    "No reviews yet",
-                    style: TextStyle(fontFamily: 'mn',fontSize: 16),
+                    'No reviews yet'.tr,
+                    style: const TextStyle(fontFamily: 'mn',fontSize: 16),
                   ),
                 )
               : Column(
@@ -139,9 +139,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
-          const Text(
-            'Reviews ',
-            style: TextStyle(
+          Text(
+            "${'Reviews'.tr} ",
+            style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w600,
               color: Colors.black45,

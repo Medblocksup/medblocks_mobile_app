@@ -31,11 +31,11 @@ class _CartProductItemState extends State<CartProductItem> {
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.whiteColor,
           borderRadius: BorderRadius.circular(22),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: .04),
+              color: AppColors.textColor.withValues(alpha: .04),
               blurRadius: 16,
               offset: const Offset(0, 6),
             ),
@@ -48,7 +48,7 @@ class _CartProductItemState extends State<CartProductItem> {
           width: 95,
           height: 95,
           decoration: BoxDecoration(
-            color: const Color(0xffF6F8FB),
+            color: AppColors.bgColor,
             borderRadius: BorderRadius.circular(18),
           ),
           clipBehavior: Clip.antiAlias,
@@ -79,7 +79,7 @@ class _CartProductItemState extends State<CartProductItem> {
                                 fontFamily: "mn",
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xff1E293B),
+                                color: AppColors.textColor,
                               ),
                             ),
                             Text(
@@ -89,7 +89,7 @@ class _CartProductItemState extends State<CartProductItem> {
                               style: const TextStyle(
                                   fontSize: 13,
                                   height: 1.4,
-                                  color: Colors.grey,
+                                  color: AppColors.mutedColor,
                                   fontFamily: 'mn',
                                   overflow: TextOverflow.ellipsis),
                             ),
@@ -98,17 +98,17 @@ class _CartProductItemState extends State<CartProductItem> {
                       ),
                       Container(
                         decoration: BoxDecoration(
-                          color: Colors.red.shade50,
+                          color: AppColors.softColor,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: IconButton(
                             onPressed: () {
                               Get.defaultDialog(
-                                textConfirm: 'Delete',
-                                textCancel: 'Cancel',
-                                title: 'Delete',
-                                middleText: 'Are you want to delete from cart?',
-                                confirmTextColor: Colors.white,
+                                textConfirm: 'Delete'.tr,
+                                textCancel: 'Cancel'.tr,
+                                title: 'Delete'.tr,
+                                middleText: 'Are you want to delete from cart?'.tr,
+                                confirmTextColor: AppColors.whiteColor,
                                 contentPadding: const EdgeInsets.symmetric(
                                     horizontal: 10, vertical: 16),
                                 titleStyle: const TextStyle(
@@ -129,7 +129,7 @@ class _CartProductItemState extends State<CartProductItem> {
                                         .getCartList();
                                   } else if (context.mounted) {
                                     customToast(
-                                        context, "Unable to delete from cart",
+                                        context, "Unable to delete from cart".tr,
                                         isError: true);
                                   }
                                 },

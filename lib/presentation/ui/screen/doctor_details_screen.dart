@@ -15,11 +15,12 @@ class DoctorDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF8FAFC),
+      backgroundColor: AppColors.bgColor,
 
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: AppColors.primaryColor,
+        surfaceTintColor: Colors.transparent,
+        foregroundColor: AppColors.whiteColor,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
@@ -29,7 +30,7 @@ class DoctorDetailsScreen extends StatelessWidget {
             fontFamily: 'mn',
             fontWeight: FontWeight.w700,
             fontSize: 22,
-            color: Color(0xff1E293B),
+            color: AppColors.whiteColor,
           ),
         ),
       ),
@@ -46,10 +47,10 @@ class DoctorDetailsScreen extends StatelessWidget {
                 width: double.infinity,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(28),
-                  color: Colors.white,
+                  color: AppColors.whiteColor,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: .05),
+                      color: AppColors.textColor.withValues(alpha: .05),
                       blurRadius: 20,
                       offset: const Offset(0, 8),
                     )
@@ -67,11 +68,11 @@ class DoctorDetailsScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.whiteColor,
                 borderRadius: BorderRadius.circular(24),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: .04),
+                    color: AppColors.textColor.withValues(alpha: .04),
                     blurRadius: 20,
                     offset: const Offset(0, 8),
                   )
@@ -87,7 +88,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                       fontFamily: 'mn',
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xff1E293B),
+                      color: AppColors.textColor,
                     ),
                   ),
 
@@ -99,7 +100,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                       fontFamily: 'mn',
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.primaryColor,
+                      color: AppColors.primaryDarkColor,
                     ),
                   ),
 
@@ -118,7 +119,7 @@ class DoctorDetailsScreen extends StatelessWidget {
 
                       infoChip(
                         Icons.workspace_premium_rounded,
-                        Colors.blueGrey,
+                        AppColors.mutedColor,
                         doctor.experience,
                       ),
 
@@ -133,7 +134,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                       fontFamily: 'mn',
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xff1E293B),
+                      color: AppColors.textColor,
                     ),
                   ),
 
@@ -141,11 +142,11 @@ class DoctorDetailsScreen extends StatelessWidget {
 
                   Text(
                     doctor.about,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontFamily: 'mn',
                       fontSize: 15,
                       height: 1.7,
-                      color: Colors.grey.shade700,
+                      color: AppColors.mutedColor,
                     ),
                   ),
 
@@ -166,7 +167,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                     fontFamily: 'mn',
                     fontWeight: FontWeight.w700,
                     fontSize: 17,
-                    color: Colors.white,
+                    color: AppColors.whiteColor,
                   ),
                 ),
                 onPressed: () {
@@ -205,7 +206,7 @@ class DoctorDetailsScreen extends StatelessWidget {
         vertical: 10,
       ),
       decoration: BoxDecoration(
-        color: const Color(0xffF8FAFC),
+        color: AppColors.bgColor,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(

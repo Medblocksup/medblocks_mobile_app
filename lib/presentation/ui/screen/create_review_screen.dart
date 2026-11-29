@@ -20,7 +20,7 @@ class _CreateReviewScreenState extends State<CreateReviewScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Create Review'),
+        title: Text('Create Review'.tr),
         centerTitle: true,
       ),
       body: Padding(
@@ -30,16 +30,16 @@ class _CreateReviewScreenState extends State<CreateReviewScreen> {
             TextFormField(
               textInputAction: TextInputAction.next,
               maxLines: 5,
-              decoration: const InputDecoration(
-                hintText: 'Write Review',
-                hintStyle: TextStyle(
+              decoration: InputDecoration(
+                hintText: 'Write Review'.tr,
+                hintStyle: const TextStyle(
                   fontFamily: 'Poppins',
                 ),
               ),
               controller: _reviewDesTEController,
               validator: (String? value) {
                 if (value!.isEmpty) {
-                  return 'enter review';
+                  return 'enter review'.tr;
                 }
                 return null;
               },
@@ -50,16 +50,16 @@ class _CreateReviewScreenState extends State<CreateReviewScreen> {
             TextFormField(
               textInputAction: TextInputAction.done,
               maxLines: 1,
-              decoration: const InputDecoration(
-                hintText: 'Rating out of 5',
-                hintStyle: TextStyle(
+              decoration: InputDecoration(
+                hintText: 'Rating out of 5'.tr,
+                hintStyle: const TextStyle(
                   fontFamily: 'Poppins',
                 ),
               ),
               controller: _ratingDesTEController,
               validator: (String? value) {
                 if (value!.isEmpty) {
-                  return 'enter rating';
+                  return 'enter rating'.tr;
                 }
                 return null;
               },
@@ -86,12 +86,12 @@ class _CreateReviewScreenState extends State<CreateReviewScreen> {
                           Get.back();
                           controller.getReviewList(widget.productId);
                         } else {
-                          Get.snackbar('Failed', 'Please Log in');
+                          Get.snackbar('Failed'.tr, 'Please Log in'.tr);
                         }
                       },
-                      child: const Text(
-                        'Submit',
-                        style: TextStyle(
+                      child: Text(
+                        'Submit'.tr,
+                        style: const TextStyle(
                           letterSpacing: 1,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,

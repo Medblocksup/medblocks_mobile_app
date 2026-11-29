@@ -29,10 +29,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.whiteColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: AppColors.whiteColor,
+        surfaceTintColor: AppColors.whiteColor,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
@@ -44,14 +44,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               height: 42,
               width: 42,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.whiteColor,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: Colors.grey.shade200,
+                  color: AppColors.outlineColor,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: .05),
+                    color: AppColors.textColor.withValues(alpha: .05),
                     blurRadius: 10,
                     offset: const Offset(0, 3),
                   )
@@ -60,17 +60,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               child: const Icon(
                 Icons.arrow_back_ios_new_rounded,
                 size: 18,
-                color: Color(0xff1E293B),
+                color: AppColors.textColor,
               ),
             ),
           ),
         ),
-        title: const Text(
-          "Product Details",
-          style: TextStyle(
+        title: Text(
+          "Product Details".tr,
+          style: const TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.w700,
-            color: Color(0xff1E293B),
+            color: AppColors.textColor,
             fontFamily: "mn",
           ),
         ),
@@ -81,14 +81,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.whiteColor,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: Colors.grey.shade200,
+                  color: AppColors.outlineColor,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: .05),
+                    color: AppColors.textColor.withValues(alpha: .05),
                     blurRadius: 10,
                   )
                 ],
@@ -121,10 +121,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(controller.error ?? 'Product details are unavailable.'),
+                Text((controller.error ?? 'Product details are unavailable.').tr),
                 TextButton(
                   onPressed: () => controller.getProductDetails(widget.productId),
-                  child: const Text('Try again'),
+                  child: Text('Try again'.tr),
                 ),
               ],
             ),
@@ -140,11 +140,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       margin: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color:  Colors.white,
+                        color:  AppColors.whiteColor,
                         borderRadius: BorderRadius.circular(26),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: .06),
+                            color: AppColors.textColor.withValues(alpha: .06),
                             blurRadius: 18,
                             offset: const Offset(0, 6),
                           )
@@ -186,7 +186,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     fontSize: 24,
                     height: 1.2,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xff1E293B),
+                    color: AppColors.textColor,
                     fontFamily: "mn",
                     overflow: TextOverflow.clip
                   ),
@@ -214,13 +214,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.whiteColor,
         borderRadius: const BorderRadius.vertical(
           top: Radius.circular(28),
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: .08),
+            color: AppColors.textColor.withValues(alpha: .08),
             blurRadius: 25,
             offset: const Offset(0, -5),
           )
@@ -233,10 +233,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  "Price",
-                  style: TextStyle(
-                    color: Colors.grey,
+                Text(
+                  "Price".tr,
+                  style: const TextStyle(
+                    color: AppColors.mutedColor,
                     fontFamily: "mn",
                   ),
                 ),
@@ -258,7 +258,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 child: FilledButton.icon(
                   onPressed: () => Get.to(() => const ComingSoonScreen.pharmacy()),
                   icon: const Icon(Icons.shopping_cart_outlined),
-                  label: const Text('Coming soon'),
+                  label: Text('Coming soon'.tr),
                 ),
               ),
             ),
@@ -290,11 +290,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.whiteColor,
         borderRadius: BorderRadius.circular(22),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: .05),
+            color: AppColors.textColor.withValues(alpha: .05),
             blurRadius: 20,
             offset: const Offset(0, 6),
           )
@@ -303,9 +303,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            "Product Description",
-            style: TextStyle(
+          Text(
+            "Product Description".tr,
+            style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w700,
               fontFamily: "mn",
@@ -314,10 +314,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           const SizedBox(height: 18),
           Text(
             productDetails.product?.shortDes ?? "",
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 15,
               height: 1.7,
-              color: Colors.grey.shade700,
+              color: AppColors.mutedColor,
               fontFamily: "mn",
             ),
           ),

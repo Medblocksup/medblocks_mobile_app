@@ -9,6 +9,7 @@ class Urls{
       Uri.parse('$_baseUrl/products/search').replace(queryParameters: {'q': query}).toString();
 
   static const reportMedicine = '$_baseUrl/medicine/report';
+  static const submitProductReport = '$_baseUrl/medicine/submit-report';
 
   static const sendOtp = '$_baseUrl/auth/code';
   static const verifyOtp = '$_baseUrl/auth/verify';

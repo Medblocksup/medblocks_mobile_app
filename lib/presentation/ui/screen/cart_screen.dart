@@ -32,18 +32,18 @@ class _CartScreenState extends State<CartScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
+          backgroundColor: AppColors.whiteColor,
+          surfaceTintColor: AppColors.whiteColor,
           elevation: 0,
           scrolledUnderElevation: 0,
           centerTitle: true,
-          title: const Text(
-            'Shopping Cart',
-            style: TextStyle(
+          title: Text(
+            'Shopping Cart'.tr,
+            style: const TextStyle(
               fontFamily: 'mn',
               fontSize: 24,
               fontWeight: FontWeight.w700,
-              color: Color(0xff1E293B),
+              color: AppColors.textColor,
             ),
           ),
           leading: IconButton(
@@ -52,7 +52,7 @@ class _CartScreenState extends State<CartScreen> {
             },
             icon: const Icon(
               Icons.arrow_back_ios_new_rounded,
-              color: Color(0xff1E293B),
+              color: AppColors.textColor,
             ),
           ),
         ),
@@ -69,34 +69,34 @@ class _CartScreenState extends State<CartScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
 
-                    Icon(
+                    const Icon(
                       Icons.shopping_cart_outlined,
                       size: 90,
-                      color: Colors.grey.shade300,
+                      color: AppColors.outlineColor,
                     ),
 
                     const SizedBox(height: 24),
 
-                    const Text(
-                      "Your Cart is Empty",
+                    Text(
+                      "Your Cart is Empty".tr,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.w700,
                         fontFamily: 'mn',
-                        color: Color(0xff1E293B),
+                        color: AppColors.textColor,
                       ),
                     ),
 
                     const SizedBox(height: 12),
 
                     Text(
-                      "Looks like you haven't added any medicines or healthcare products yet.",
+                      "Looks like you haven't added any medicines or healthcare products yet.".tr,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 15,
                         height: 1.5,
-                        color: Colors.grey.shade600,
+                        color: AppColors.mutedColor,
                         fontFamily: 'mn',
                       ),
                     ),
@@ -119,12 +119,12 @@ class _CartScreenState extends State<CartScreen> {
                         ),
                         icon: const Icon(
                           Icons.shopping_bag_outlined,
-                          color: Colors.white,
+                          color: AppColors.whiteColor,
                         ),
-                        label: const Text(
-                          "Browse Products",
-                          style: TextStyle(
-                            color: Colors.white,
+                        label: Text(
+                          "Browse Products".tr,
+                          style: const TextStyle(
+                            color: AppColors.whiteColor,
                             fontFamily: 'mn',
                             fontWeight: FontWeight.w600,
                             fontSize: 15,
@@ -163,11 +163,11 @@ class _CartScreenState extends State<CartScreen> {
         margin: const EdgeInsets.fromLTRB(16, 8, 8, 8),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.whiteColor,
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: .06),
+              color: AppColors.textColor.withValues(alpha: .06),
               blurRadius: 20,
               offset: const Offset(0, -2),
             ),
@@ -186,10 +186,10 @@ class _CartScreenState extends State<CartScreen> {
                     children: [
 
                       Text(
-                        "Total",
-                        style: TextStyle(
+                        "Total".tr,
+                        style: const TextStyle(
                           fontSize: 14,
-                          color: Colors.grey.shade600,
+                          color: AppColors.mutedColor,
                           fontFamily: "mn",
                         ),
                       ),
@@ -226,25 +226,22 @@ class _CartScreenState extends State<CartScreen> {
                         borderRadius: BorderRadius.circular(18),
                       ),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-
-                        Icon(
+                        const Icon(
                           Icons.lock_outline,
                           size: 20,
-                          color: Colors.white,
+                          color: AppColors.whiteColor,
                         ),
-
-                        SizedBox(width: 8),
-
+                        const SizedBox(width: 8),
                         Text(
-                          "Checkout",
-                          style: TextStyle(
+                          "Checkout".tr,
+                          style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                             fontFamily: "mn",
-                            color: Colors.white,
+                            color: AppColors.whiteColor,
                           ),
                         ),
 

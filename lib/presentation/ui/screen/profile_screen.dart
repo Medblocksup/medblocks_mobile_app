@@ -6,6 +6,7 @@ import 'package:medical_app/presentation/ui/screen/account_screen.dart';
 import '../../state_holders/auth_controller.dart';
 import '../../state_holders/read_profile_data_controller.dart';
 import '../utility/app_colors.dart';
+import '../widgets/language_picker.dart';
 import 'auth/verify_email_screen.dart';
 import 'privacy_policy_screen.dart';
 
@@ -17,7 +18,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF7F8FC),
+      backgroundColor: AppColors.bgColor,
       // appBar: AppBar(
       //   backgroundColor: Colors.white,
       //   surfaceTintColor: Colors.white,
@@ -44,11 +45,11 @@ class ProfileScreen extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.whiteColor,
                 borderRadius: BorderRadius.circular(22),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: .04),
+                    color: AppColors.textColor.withValues(alpha: .04),
                     blurRadius: 16,
                     offset: const Offset(0, 6),
                   ),
@@ -58,11 +59,11 @@ class ProfileScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
 
-                  const Text(
-                    "Account",
-                    style: TextStyle(
+                  Text(
+                    'Account'.tr,
+                    style: const TextStyle(
                       fontSize: 14,
-                      color: Colors.grey,
+                      color: AppColors.mutedColor,
                       fontFamily: 'mn',
                     ),
                   ),
@@ -70,11 +71,11 @@ class ProfileScreen extends StatelessWidget {
                   const SizedBox(height: 8),
 
                   Text(
-                    AuthController.profile?.data?.cusName ?? "Guest User",
+                    AuthController.profile?.data?.cusName ?? 'Guest User'.tr,
                     style: const TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xff1E293B),
+                      color: AppColors.textColor,
                       fontFamily: 'mn',
                     ),
                   ),
@@ -83,9 +84,9 @@ class ProfileScreen extends StatelessWidget {
 
                   Text(
                     AuthController.profile?.data?.user?.email ?? "",
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 15,
-                      color: Colors.grey.shade600,
+                      color: AppColors.mutedColor,
                       fontFamily: 'mn',
                     ),
                   ),
@@ -96,15 +97,14 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 28),
             _menuTile(
               icon: Icons.language,
-              title: "Language",
-              onTap: () {
-                showLanguageDialog(context);
-              },
-            ),const SizedBox(height: 12),
+              title: 'Language'.tr,
+              onTap: () => showLanguagePicker(context),
+            ),
+            const SizedBox(height: 12),
 
             _menuTile(
               icon: Icons.edit_note,
-              title: "Edit Profile",
+              title: 'Edit Profile'.tr,
               onTap: () async {
                 if(AuthController.token ==  null){
                   Get.to(()=> const VerifyEmailScreen());
@@ -118,7 +118,7 @@ class ProfileScreen extends StatelessWidget {
 
             _menuTile(
               icon: Icons.privacy_tip_outlined,
-              title: "Privacy Policy",
+              title: 'Privacy Policy'.tr,
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => const PrivacyPolicyScreen(),
@@ -130,18 +130,18 @@ class ProfileScreen extends StatelessWidget {
 
             _menuTile(
               icon: Icons.support_agent_outlined,
-              title: "Support",
+              title: 'Support'.tr,
               onTap: () {
-                const supportEmail = 'Medblocksfr@gmail.com';
+                const supportEmail = 'support@medblocks.eu';
                 showDialog<void>(
                   context: context,
                   builder: (dialogContext) => AlertDialog(
-                    title: const Text('Support'),
+                    title: Text('Support'.tr),
                     content: const SelectableText(supportEmail),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.of(dialogContext).pop(),
-                        child: const Text('Close'),
+                        child: Text('Close'.tr),
                       ),
                       TextButton(
                         onPressed: () async {
@@ -151,10 +151,10 @@ class ProfileScreen extends StatelessWidget {
                           if (!dialogContext.mounted || !context.mounted) return;
                           Navigator.of(dialogContext).pop();
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Support email copied')),
+                            SnackBar(content: Text('Support email copied'.tr)),
                           );
                         },
-                        child: const Text('Copy email'),
+                        child: Text('Copy email'.tr),
                       ),
                     ],
                   ),
@@ -166,27 +166,25 @@ class ProfileScreen extends StatelessWidget {
 
             _menuTile(
               icon: Icons.logout_rounded,
-              title: "Logout",
-              iconColor: Colors.orange,
+              title: 'Logout'.tr,
+              iconColor: AppColors.primaryDarkColor,
               onTap: () {
                 showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
-                    title: const Text("Logout"),
-                    content: const Text(
-                      "Are you sure you want to logout?",
-                    ),
+                    title: Text('Logout'.tr),
+                    content: Text('Are you sure you want to logout?'.tr),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(context),
-                        child: const Text("Cancel"),
+                        child: Text('Cancel'.tr),
                       ),
                       ElevatedButton(
                         onPressed: () async {
                           await AuthController.clearAuthData();
                           Get.to(() => const VerifyEmailScreen());
                         },
-                        child: const Text("Logout"),
+                        child: Text('Logout'.tr),
                       ),
                     ],
                   ),
@@ -242,10 +240,10 @@ class ProfileScreen extends StatelessWidget {
     required String title,
     required VoidCallback onTap,
     Color iconColor = AppColors.primaryColor,
-    Color textColor = Colors.black,
+    Color textColor = AppColors.textColor,
   }) {
     return Material(
-      color: Colors.white,
+      color: AppColors.whiteColor,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
@@ -277,75 +275,12 @@ class ProfileScreen extends StatelessWidget {
               const Icon(
                 Icons.arrow_forward_ios,
                 size: 16,
-                color: Colors.grey,
+                color: AppColors.mutedColor,
               ),
             ],
           ),
         ),
       ),
-    );
-  }
-
-  void showLanguageDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) {
-        String selectedLanguage = "English";
-
-        return StatefulBuilder(
-          builder: (context, setState) {
-            return AlertDialog(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
-              ),
-              title: const Text(
-                "Select Language",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  RadioListTile<String>(
-                    value: "English",
-                    groupValue: selectedLanguage,
-                    title: const Text("🇬🇧 English"),
-                    onChanged: (value) {
-                      setState(() {
-                        selectedLanguage = value!;
-                      });
-                    },
-                  ),
-                  RadioListTile<String>(
-                    value: "French",
-                    groupValue: selectedLanguage,
-                    title: const Text("🇫🇷 Français"),
-                    onChanged: (value) {
-                      setState(() {
-                        selectedLanguage = value!;
-                      });
-                    },
-                  ),
-                ],
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: const Text("Cancel"),
-                ),
-                ElevatedButton(
-                  onPressed: () {
-                    // Save selected language here
-                    Navigator.pop(context);
-                  },
-                  child: const Text("Apply"),
-                ),
-              ],
-            );
-          },
-        );
-      },
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../widgets/app_theme_data.dart';
 import '../utility/app_colors.dart';
@@ -20,7 +21,7 @@ class ComingSoonScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: medicineAppBar(title),
+        appBar: medicineAppBar(title.tr),
         backgroundColor: AppColors.bgColor,
         body: Center(
           child: SingleChildScrollView(
@@ -30,9 +31,9 @@ class ComingSoonScreen extends StatelessWidget {
               children: [
                 Icon(icon, color: AppColors.primaryColor, size: 48),
                 const SizedBox(height: 16),
-                Text('Coming soon', style: Theme.of(context).textTheme.headlineSmall),
+                Text('Coming soon'.tr, style: Theme.of(context).textTheme.headlineSmall),
                 const SizedBox(height: 8),
-                Text(description, textAlign: TextAlign.center),
+                Text(description.tr, textAlign: TextAlign.center),
               ],
             ),
           ),
